@@ -115,7 +115,7 @@ footer .g{color:var(--green)}
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="brand"><span class="path">Sasha Marie te Rehorst</span> Portfolio</span>
     <nav aria-label="Navigation principale">
-      <a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#contact">contact</a>
+      <a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a>
     </nav>
   </div>
 </header>
@@ -134,7 +134,7 @@ footer .g{color:var(--green)}
     </div>
     <div class="chips">
       <span class="chip warn"><b>●</b> Recherche alternance — sept. 2027</span>
-      <span class="chip"><b>7</b> dépôts publics sur GitHub</span>
+      <span class="chip"><b>8</b> dépôts publics sur GitHub</span>
       <span class="chip">Villemur-sur-Tarn · ~40 min de Toulouse</span>
       <span class="chip">Arch Linux · NixOS · Bash · CI/CD</span>
     </div>
@@ -283,8 +283,41 @@ footer .g{color:var(--green)}
     </div>
   </section>
 
+
+  <section id="labo" class="reveal">
+    <h2 class="sec-title"><span class="n">05</span> — Labo</h2>
+    <div class="rule"></div>
+    <p class="sec-sub">Mon infrastructure personnelle, documentée publiquement : un poste Arch/CachyOS, un serveur auto-hébergé et un accès distant permanent. Le code et les choix techniques sont sur <a href="https://github.com/SashaMTR/homelab" target="_blank" rel="noopener">github.com/SashaMTR/homelab</a>.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/architecture</span></div>
+        <div class="card-body">
+          <h3>Architecture</h3>
+          <p>Poste principal, serveur auto-hébergé et accès distant derrière un VPN. Aucun service exposé en clair, démarrage au boot sans session interactive.</p>
+          <div class="tags"><span class="tag">Arch / CachyOS</span><span class="tag">VPN</span><span class="tag">systemd linger</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/durcissement</span></div>
+        <div class="card-body">
+          <h3>Durcissement</h3>
+          <p>SSH par clés uniquement, root désactivé, pare-feu en deny par défaut, audit Lynis et surveillance SMART des disques.</p>
+          <div class="tags"><span class="tag">SSH</span><span class="tag">pare-feu</span><span class="tag">Lynis</span><span class="tag">SMART</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/automatisation</span></div>
+        <div class="card-body">
+          <h3>Automatisation</h3>
+          <p>Timers et watchdogs systemd, scripts Bash versionnés, packaging AUR et builds GitHub Actions reproductibles.</p>
+          <div class="tags"><span class="tag">systemd</span><span class="tag">Bash</span><span class="tag">PKGBUILD</span><span class="tag">CI</span></div>
+          <div class="links"><a href="https://github.com/SashaMTR/homelab" target="_blank" rel="noopener">dépôt ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section id="contact" class="reveal">
-    <h2 class="sec-title"><span class="n">05</span> — Contact</h2>
+    <h2 class="sec-title"><span class="n">06</span> — Contact</h2>
     <div class="rule"></div>
     <div class="contact">
       <code>$ ./contacter.sh --canal=au-choix</code>

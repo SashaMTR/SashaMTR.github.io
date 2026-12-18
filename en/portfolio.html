@@ -149,7 +149,21 @@ section[id]{scroll-margin-top:76px}
 
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}
+/* Barre : jamais de nom tronque ni de nav qui deborde. */
+.topbar .wrap{min-height:58px;height:auto;flex-wrap:wrap;gap:6px 18px;padding-top:8px;padding-bottom:8px}
+.brand{flex:0 1 auto}
+nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
+@media(max-width:900px){
+  .dots{flex:0 0 auto}
+  .brand{font-size:.88rem;max-width:calc(100% - 60px)}
+  nav{margin-left:0;width:100%;order:3;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:16px;font-size:.82rem;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:0 0 auto}
+  main{padding-top:118px}
+  .hero{padding-top:118px}
+}
+</style></noscript>
 </head>
 <body>
 <header class="topbar">

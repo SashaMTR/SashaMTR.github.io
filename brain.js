@@ -9,12 +9,13 @@
 
   const GROUPS = {
     root:     { fr: "identité",   en: "identity",    color: "#ffffff", at: [0.50, 0.50] },
+    me:       { fr: "moi",         en: "me",           color: "#fb923c", at: [0.15, 0.50] },
+    soft:     { fr: "savoir-être", en: "soft skills", color: "#f472b6", at: [0.50, 0.90] },
     study:    { fr: "formation",  en: "education",   color: "#e2e8f0", at: [0.50, 0.10] },
     systems:  { fr: "systèmes",   en: "systems",     color: "#4ade80", at: [0.16, 0.32] },
     network:  { fr: "réseaux",    en: "networks",    color: "#38bdf8", at: [0.84, 0.32] },
     dev:      { fr: "dev",        en: "dev",         color: "#fbbf24", at: [0.18, 0.74] },
     projects: { fr: "projets",    en: "projects",    color: "#c084fc", at: [0.82, 0.74] },
-    soft:     { fr: "savoir-être", en: "soft skills", color: "#f472b6", at: [0.50, 0.90] },
   };
 
   // Le graphe est chargé depuis brain-data.json, régénéré par tools/brain-sync.py.
@@ -34,7 +35,7 @@
     const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
     const edges = LINKS.filter(([a, b]) => byId[a] && byId[b]).map(([a, b]) => ({ a: byId[a], b: byId[b] }));
     edges.forEach(e => { e.a.deg++; e.b.deg++; });
-    nodes.forEach(n => { n.r = n.g === "root" ? 15 : 6 + Math.min(4, n.deg * 0.6); });
+    nodes.forEach(n => { n.r = n.g === "root" ? 15 : 6 + Math.min(4, n.deg * 0.6) + (n.g === "me" ? 1.5 : 0); });
 
     function anchor(n) {
       const a = GROUPS[n.g].at;
@@ -130,7 +131,7 @@
       ctx.fillStyle = "#070b10";
       ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 0.42, 0, 7); ctx.fill();
       ctx.globalAlpha = d ? 0.12 : 1;
-      if (n.deg > 4 || n.g === "root" || n === active || (hot && hot.has(n.id))) {
+      if (n.deg > 4 || n.g === "root" || n.g === "me" || n === active || (hot && hot.has(n.id))) {
         ctx.fillStyle = "rgba(219,228,238,.94)";
         ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
         ctx.textAlign = "center";

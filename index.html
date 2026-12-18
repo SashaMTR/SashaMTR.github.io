@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sasha Marie te Rehorst Portfolio</title>
-<meta name="description" content="Portfolio de Sasha Marie te Rehorst : systèmes Linux, réseaux, cybersécurité, packaging AUR et automatisation CI. BTS CIEL, prépa ATS, recherche d'alternance septembre 2027.">
+<title>Sasha Marie te Rehorst — accueil</title>
+<meta name="description" content="Accueil du site de Sasha Marie te Rehorst : portfolio, CV et contact. Systèmes Linux, réseaux, cybersécurité — BTS CIEL, prépa ATS, alternance septembre 2027.">
 <style>
 :root{
   --bg:#070b10; --panel:#0d1219; --panel2:#0a0f16; --line:#1c2836; --line2:#263449;
@@ -14,29 +14,27 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;
   background-image:radial-gradient(circle,rgba(148,163,184,.13) 1px,transparent 1px);background-size:22px 22px;}
 ::selection{background:rgba(74,222,128,.28)}
 a{color:var(--cyan);text-decoration:none}
 a:hover{color:var(--green);text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+img,svg,video{max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(14px,4vw,20px)}
 /* barre superieure */
 .topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;gap:18px;height:58px}
 .dots{display:flex;gap:7px}
 .dots i{width:11px;height:11px;border-radius:50%;display:block}
 .dots i:nth-child(1){background:var(--red)} .dots i:nth-child(2){background:var(--amber)} .dots i:nth-child(3){background:var(--green)}
-.brand{font-family:var(--mono);font-size:.92rem;color:var(--text);white-space:nowrap}
+.brand{font-family:var(--mono);font-size:.92rem;color:var(--text);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .brand .path{color:var(--green)}
 nav{margin-left:auto;display:flex;gap:20px;font-family:var(--mono);font-size:.86rem}
 nav a{color:var(--muted)} nav a:hover{color:var(--text);text-decoration:none}
 nav a::before{content:"./";color:var(--dim)}
-nav a.login{color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:2px 9px}
-nav a.login::before{content:""}
-
 /* hero */
-.hero{padding:138px 0 56px}
+.hero{padding:138px 0 40px}
 .prompt{font-family:var(--mono);color:var(--green);font-size:.95rem}
 .prompt .dim{color:var(--dim)}
 .cursor{display:inline-block;width:.62em;height:1.05em;background:var(--green);vertical-align:text-bottom;margin-left:4px;animation:blink 1.1s steps(1) infinite}
@@ -56,95 +54,49 @@ h1 .accent{color:var(--green)}
 .chip b{color:var(--green);font-weight:400}
 .chip.warn b{color:var(--amber)}
 /* sections */
-section{padding:44px 0}
+section{padding:40px 0}
 .sec-title{font-family:var(--mono);font-size:1.45rem;margin-bottom:8px}
 .sec-title .n{color:var(--green)}
 .sec-sub{color:var(--muted);max-width:700px;margin-bottom:26px}
 .rule{height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin-bottom:30px}
-/* cartes */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
+/* cartes = entrees du site */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--green);transform:translateY(-3px)}
 .card-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.02)}
 .card-head .dots i{width:9px;height:9px}
 .card-head .p{color:var(--green)}
-.card-body{padding:16px 18px 18px}
+.card-head>*:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .card-body h3{font-size:1.12rem;margin-bottom:7px}
-.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:13px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
-.tag{font-family:var(--mono);font-size:.72rem;color:var(--cyan);border:1px solid rgba(56,189,248,.35);border-radius:5px;padding:2px 8px}
-.links{display:flex;gap:16px;font-family:var(--mono);font-size:.85rem}
-.badge{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:2px 9px;border-radius:999px;margin-left:auto;white-space:nowrap}
-.badge.on{color:#04150a;background:var(--green)}
-.badge.old{color:var(--amber);border:1px solid rgba(251,191,36,.5)}
-.archived{margin-top:22px;border:1px dashed var(--line2);border-radius:12px;padding:16px 20px;background:rgba(13,18,25,.55)}
-.archived h3{font-family:var(--mono);font-size:1rem;margin-bottom:8px;color:var(--muted)}
-.archived li{margin:4px 0 4px 18px;color:var(--muted);font-size:.93rem}
-.archived .old{margin-left:6px}
-/* experience + competences */
-.exp{display:grid;gap:14px}
-.exp-item{border-left:3px solid var(--green);background:rgba(13,18,25,.7);padding:14px 18px;border-radius:0 10px 10px 0}
-.exp-item h3{font-size:1.02rem;margin-bottom:3px}
-.exp-item p{color:var(--muted);font-size:.94rem}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.skill-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.skill-box h3{font-family:var(--mono);font-size:.98rem;color:var(--green);margin-bottom:10px}
-.skill-box li{list-style:none;color:var(--muted);font-size:.93rem;padding:3px 0}
-.skill-box li::before{content:"▸ ";color:var(--cyan)}
-/* parcours */
-.timeline{display:grid;gap:0;border-left:2px solid var(--line2);margin-left:6px;padding-left:22px}
-.step{position:relative;padding:8px 0 18px}
-.step::before{content:"";position:absolute;left:-30px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
-.step .when{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
-.step h3{font-size:1.05rem;margin:2px 0}
-.step p{color:var(--muted);font-size:.94rem;max-width:640px}
-/* contact */
-.contact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-.contact code{font-family:var(--mono);color:var(--green);display:block;margin-bottom:18px;font-size:.95rem}
-.contact .btns{margin-bottom:6px}
-.contact .urls{font-family:var(--mono);font-size:.8rem;color:var(--dim);word-break:break-all}
+.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.card-body .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:.85rem}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-family:var(--mono);font-size:.82rem;color:var(--dim);text-align:center}
 footer .g{color:var(--green)}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .reveal.visible{opacity:1;transform:none}
-/* ── adaptation à la taille de l'écran / de la fenêtre ── */
-img,svg,video{max-width:100%;height:auto}
-.wrap{padding:0 clamp(14px,4vw,20px)}
-section[id]{scroll-margin-top:76px}
-.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
-.skills{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
-.card-head>*:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-head .dots,.card-head .badge{flex:0 0 auto}
-.brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:900px){nav{gap:16px;font-size:.82rem}}
 @media(max-width:760px){
   .topbar .wrap{height:auto;flex-wrap:wrap;gap:6px 10px;padding-top:9px;padding-bottom:9px}
   .brand{font-size:.88rem}
   nav{margin-left:auto;width:100%;order:3;overflow-x:auto;gap:16px;font-size:.82rem;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav::-webkit-scrollbar{display:none}
-  nav a,nav a.login{white-space:nowrap;flex:0 0 auto}
-  nav a.login{position:sticky;right:0;background:rgba(7,11,16,.96);box-shadow:-12px 0 12px -6px rgba(7,11,16,.96)}
-  section[id]{scroll-margin-top:108px}
-  .hero{padding:112px 0 44px}
+  nav a{white-space:nowrap;flex:0 0 auto}
+  .hero{padding:112px 0 36px}
 }
 @media(max-width:560px){
   .btn{flex:1 1 100%;min-width:0;max-width:100%;text-align:center;overflow-wrap:anywhere}
-  .contact .btn{font-size:.84rem}
   .lead{font-size:1rem}
   .sec-title{font-size:1.3rem}
   .chips{font-size:.76rem}
-  .timeline{padding-left:16px;margin-left:4px}
-  .step::before{left:-24px;top:14px;width:10px;height:10px}
-  .contact{padding:18px 16px}
   footer{padding-bottom:30px}
 }
 @media(max-width:380px){
   .dots{display:none}
   .brand{font-size:.82rem}
   h1{font-size:1.9rem}
-  .hero{padding-top:104px}
+  .hero{padding-top:96px}
 }
-
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -153,9 +105,9 @@ section[id]{scroll-margin-top:76px}
 <header class="topbar">
   <div class="wrap">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="brand"><span class="path">Sasha Marie te Rehorst</span> Portfolio</span>
+    <span class="brand"><span class="path">Sasha Marie te Rehorst</span> · accueil</span>
     <nav aria-label="Navigation principale">
-      <a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a><a class="login" href="/login">login</a>
+      <a href="/portfolio.html">portfolio</a><a href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>cv</a><a href="/portfolio.html#contact">contact</a>
     </nav>
   </div>
 </header>
@@ -164,209 +116,48 @@ section[id]{scroll-margin-top:76px}
     <p class="prompt">$ whoami<span class="cursor" aria-hidden="true"></span></p>
     <h1>Sasha Marie<br>te <span class="accent">Rehorst</span></h1>
     <p class="role">Systèmes · Réseaux · Cybersécurité</p>
-    <p class="lead">Après un <strong>BTS CIEL</strong>, je prépare une <strong>prépa ATS</strong> et je recherche une <strong>alternance pour septembre 2027</strong> en administration systèmes et réseaux. À côté de la formation, je construis et j’automatise mes propres infrastructures Linux : packaging Arch/AUR, pipelines CI, auto-hébergement, durcissement système.</p>
+    <p class="lead">Bienvenue. Ce site tient en trois entrées : le <strong>portfolio</strong>, les <strong>CV</strong> et les <strong>moyens de me joindre</strong>. Après un BTS CIEL et une prépa ATS, je cherche une alternance en administration systèmes et réseaux pour septembre 2027.</p>
     <div class="btns">
-      <a class="btn primary" href="#projets">$ ls ~/projets</a>
+      <a class="btn primary" href="/portfolio.html">$ cd portfolio/</a>
       <a class="btn" href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>CV — format pro (PDF) ↓</a>
-      <a class="btn" href="CV-Sasha-Marie-te-Rehorst-2027-classique.pdf" download>CV — format classique (PDF) ↓</a>
-      <a class="btn" href="https://www.linkedin.com/in/sasha-marie-te-rehorst" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="mailto:sasha.marieterehorst@gmail.com">E-mail ↗</a>
     </div>
     <div class="chips">
       <span class="chip warn"><b>●</b> Recherche alternance — sept. 2027</span>
-      <span class="chip"><b>8</b> dépôts publics sur GitHub</span>
+      <span class="chip">BTS CIEL · prépa ATS</span>
       <span class="chip">Villemur-sur-Tarn · ~40 min de Toulouse</span>
       <span class="chip">Arch Linux · NixOS · Bash · CI/CD</span>
     </div>
   </div>
 
-  <section id="profil" class="reveal">
-    <h2 class="sec-title"><span class="n">01</span> — Profil</h2>
+  <section id="index" class="reveal">
+    <h2 class="sec-title"><span class="n">01</span> — Index</h2>
     <div class="rule"></div>
-    <p class="sec-sub">Mon fil conducteur : comprendre comment les systèmes tiennent ensemble — et les rendre fiables, automatisés et sécurisés. Quelques expériences concrètes :</p>
-    <div class="exp">
-      <div class="exp-item">
-        <h3>Infrastructure d’une librairie indépendante</h3>
-        <p>Mise en place et administration de l’infrastructure informatique d’un commerce indépendant : poste, réseau, services, au quotidien.</p>
-      </div>
-      <div class="exp-item">
-        <h3>Sensitive Lab — diagnostic WSUS</h3>
-        <p>Diagnostic d’une cascade de mise à jour Windows Server Update Services (WSUS) défaillante, jusqu’à l’identification de la panne.</p>
-      </div>
-      <div class="exp-item">
-        <h3>Projets personnels d’infrastructure</h3>
-        <p>Auto-hébergement Nextcloud, maillage réseau Tailscale, environnements NixOS et Arch Linux durcis et automatisés au quotidien.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="projets" class="reveal">
-    <h2 class="sec-title"><span class="n">02</span> — Projets</h2>
-    <div class="rule"></div>
-    <p class="sec-sub">Tous mes dépôts publics, du packaging système automatisé aux projets de formation en C/C++.</p>
+    <p class="sec-sub">Trois points d'entrée, pas de menu caché.</p>
     <div class="grid">
       <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/projets/</span>opencode-git</span><span class="badge on">maintenu</span></div>
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/</span>portfolio</span></div>
         <div class="card-body">
-          <h3>opencode-git — packaging AUR automatisé</h3>
-          <p>Paquet Arch Linux d’OpenCode construit depuis la branche <em>dev</em> amont. Pipeline complet : détection des nouveaux commits, bump automatique de version, build en conteneur Arch propre, publication du binaire et du paquet <code>-bin</code> sur l’AUR.</p>
-          <div class="tags"><span class="tag">Arch Linux</span><span class="tag">AUR</span><span class="tag">PKGBUILD</span><span class="tag">GitHub Actions</span><span class="tag">Bash</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/opencode-git" target="_blank" rel="noopener">GitHub ↗</a><a href="https://aur.archlinux.org/packages/opencode-git" target="_blank" rel="noopener">AUR ↗</a></div>
+          <h3>Portfolio</h3>
+          <p>Profil, projets (packaging AUR automatisé, projets C/C++), compétences, parcours et labo auto-hébergé — 8 dépôts publics.</p>
+          <div class="links"><a href="/portfolio.html">ouvrir ↗</a><a href="https://github.com/SashaMTR" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
       <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/projets/</span>opencode-desktop</span><span class="badge on">maintenu</span></div>
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/</span>cv</span></div>
         <div class="card-body">
-          <h3>opencode-desktop — le desktop migré</h3>
-          <p>Paquet AUR du client desktop OpenCode (anciennement Rune), reconstruit après son import dans le monorepo amont (<code>packages/desktop</code>). Même chaîne automatisée : validation en CI, publication des paquets source et binaire sur l’AUR.</p>
-          <div class="tags"><span class="tag">Arch Linux</span><span class="tag">AUR</span><span class="tag">packages/desktop</span><span class="tag">GitHub Actions</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/opencode-desktop" target="_blank" rel="noopener">GitHub ↗</a><a href="https://aur.archlinux.org/packages/opencode-desktop-git" target="_blank" rel="noopener">AUR ↗</a></div>
+          <h3>CV — 2027</h3>
+          <p>Deux mises en page du même parcours : une version pro (design) et une version classique, à télécharger en PDF.</p>
+          <div class="links"><a href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>format pro ↓</a><a href="CV-Sasha-Marie-te-Rehorst-2027-classique.pdf" download>format classique ↓</a></div>
         </div>
       </article>
       <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/projets/</span>lyne-dots</span><span class="badge on">★ 2</span></div>
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/</span>contact</span></div>
         <div class="card-body">
-          <h3>lyne-dots — bureau Hyprland sur mesure</h3>
-          <p>Environnement de bureau Hyprland complet pour Arch Linux, avec un shell Quickshell entièrement personnalisé et réglable depuis sa propre application de paramètres : barres, widgets, thème.</p>
-          <div class="tags"><span class="tag">Hyprland</span><span class="tag">Quickshell</span><span class="tag">QML</span><span class="tag">Arch Linux</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/lyne-dots" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <h3>Contact</h3>
+          <p>Le plus simple reste l'e-mail ; LinkedIn et GitHub pour le reste. Réponse sous 48 h en semaine.</p>
+          <div class="links"><a href="mailto:sasha.marieterehorst@gmail.com">e-mail ↗</a><a href="https://www.linkedin.com/in/sasha-marie-te-rehorst" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/SashaMTR" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/projets/</span>SporeSimulation</span><span class="badge on">★ 1</span></div>
-        <div class="card-body">
-          <h3>SporeSimulation — écosystème artificiel</h3>
-          <p>Mini-projet de synthèse en C++20 / SFML 3 : une simulation d’écosystème 2D où des créatures évoluent et survivent, inspirée du jeu <em>Spore</em>.</p>
-          <div class="tags"><span class="tag">C++20</span><span class="tag">SFML 3</span><span class="tag">Linux</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/SporeSimulation" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="p">~/projets/</span>CTris</span><span class="badge on">★ 1</span></div>
-        <div class="card-body">
-          <h3>CTris — Tetris en C</h3>
-          <p>Implémentation du jeu Tetris en C, de façon modulaire et structurée, dans le cadre du BTS CIEL (module Développement d’applications, en lien avec la valorisation de la donnée et la cybersécurité).</p>
-          <div class="tags"><span class="tag">C</span><span class="tag">BTS CIEL</span><span class="tag">Projet académique</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/CTris" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-    </div>
-    <div class="archived">
-      <h3># projets archivés (remplacés)</h3>
-      <ul>
-        <li><a href="https://github.com/SashaMTR/opencode-rune-git" target="_blank" rel="noopener">opencode-rune-git</a><span class="badge old">archivé</span> — packaging précédent du desktop Rune, remplacé par <a href="https://github.com/SashaMTR/opencode-desktop" target="_blank" rel="noopener">opencode-desktop</a> après la fusion amont dans le monorepo.</li>
-        <li><a href="https://github.com/SashaMTR/Spore2D" target="_blank" rel="noopener">Spore2D</a><span class="badge old">archivé</span> — premier prototype C++ de la simulation, remplacé par <a href="https://github.com/SashaMTR/SporeSimulation" target="_blank" rel="noopener">SporeSimulation</a>.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="competences" class="reveal">
-    <h2 class="sec-title"><span class="n">03</span> — Compétences</h2>
-    <div class="rule"></div>
-    <div class="skills">
-      <div class="skill-box">
-        <h3>$ systèmes</h3>
-        <ul>
-          <li>Linux : Arch / CachyOS, NixOS</li>
-          <li>Administration de serveurs et de postes</li>
-          <li>Packaging Arch Linux (PKGBUILD, AUR)</li>
-          <li>Diagnostic WSUS (Windows Server)</li>
-        </ul>
-      </div>
-      <div class="skill-box">
-        <h3>$ réseaux &amp; sécurité</h3>
-        <ul>
-          <li>VPN et maillage Tailscale</li>
-          <li>Auto-hébergement (Nextcloud)</li>
-          <li>Durcissement SSH et système</li>
-          <li>Diagnostic réseau et services</li>
-        </ul>
-      </div>
-      <div class="skill-box">
-        <h3>$ automatisation &amp; CI</h3>
-        <ul>
-          <li>GitHub Actions : builds, releases, publication AUR</li>
-          <li>Scripts Bash, timers et watchdogs systemd</li>
-          <li>Git / GitHub au quotidien</li>
-        </ul>
-      </div>
-      <div class="skill-box">
-        <h3>$ développement</h3>
-        <ul>
-          <li>C, C++20 (SFML)</li>
-          <li>QML / Quickshell</li>
-          <li>Hyprland, environnements de bureau Linux</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="parcours" class="reveal">
-    <h2 class="sec-title"><span class="n">04</span> — Parcours</h2>
-    <div class="rule"></div>
-    <div class="timeline">
-      <div class="step">
-        <p class="when">formation</p>
-        <h3>BTS CIEL — Informatique et Réseaux</h3>
-        <p>Systèmes, réseaux et développement d’applications (projets C et C++ comme CTris et SporeSimulation).</p>
-      </div>
-      <div class="step">
-        <p class="when">en cours</p>
-        <h3>Prépa ATS</h3>
-        <p>Préparation au parcours d’ingénieur, avec l’objectif d’une formation en alternance dans les systèmes et réseaux.</p>
-      </div>
-      <div class="step">
-        <p class="when">septembre 2027</p>
-        <h3>Recherche d’alternance</h3>
-        <p>Postes ciblés : administration systèmes et réseaux, infrastructure, cybersécurité — dans la région toulousaine.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="labo" class="reveal">
-    <h2 class="sec-title"><span class="n">05</span> — Labo</h2>
-    <div class="rule"></div>
-    <p class="sec-sub">Mon infrastructure personnelle, documentée publiquement : un poste Arch/CachyOS, un serveur auto-hébergé et un accès distant permanent. Le code et les choix techniques sont sur <a href="https://github.com/SashaMTR/homelab" target="_blank" rel="noopener">github.com/SashaMTR/homelab</a>.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/architecture</span></div>
-        <div class="card-body">
-          <h3>Architecture</h3>
-          <p>Poste principal, serveur auto-hébergé et accès distant derrière un VPN. Aucun service exposé en clair, démarrage au boot sans session interactive.</p>
-          <div class="tags"><span class="tag">Arch / CachyOS</span><span class="tag">VPN</span><span class="tag">systemd linger</span></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/durcissement</span></div>
-        <div class="card-body">
-          <h3>Durcissement</h3>
-          <p>SSH par clés uniquement, root désactivé, pare-feu en deny par défaut, audit Lynis et surveillance SMART des disques.</p>
-          <div class="tags"><span class="tag">SSH</span><span class="tag">pare-feu</span><span class="tag">Lynis</span><span class="tag">SMART</span></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/labo/automatisation</span></div>
-        <div class="card-body">
-          <h3>Automatisation</h3>
-          <p>Timers et watchdogs systemd, scripts Bash versionnés, packaging AUR et builds GitHub Actions reproductibles.</p>
-          <div class="tags"><span class="tag">systemd</span><span class="tag">Bash</span><span class="tag">PKGBUILD</span><span class="tag">CI</span></div>
-          <div class="links"><a href="https://github.com/SashaMTR/homelab" target="_blank" rel="noopener">dépôt ↗</a></div>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section id="contact" class="reveal">
-    <h2 class="sec-title"><span class="n">06</span> — Contact</h2>
-    <div class="rule"></div>
-    <div class="contact">
-      <code>$ ./contacter.sh --canal=au-choix</code>
-      <div class="btns">
-        <a class="btn primary" href="mailto:sasha.marieterehorst@gmail.com">sasha.marieterehorst@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/sasha-marie-te-rehorst" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/SashaMTR" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <p class="urls">linkedin.com/in/sasha-marie-te-rehorst · github.com/SashaMTR</p>
     </div>
   </section>
 </main>

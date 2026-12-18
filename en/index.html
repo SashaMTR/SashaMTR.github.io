@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasha Marie te Rehorst</title>
+<meta name="description" content="Sasha Marie te Rehorst — systems, networks, cybersecurity. Portfolio, CV and contact.">
+<link rel="alternate" hreflang="fr" href="https://sasha-marieterehorst.me/">
+<link rel="alternate" hreflang="en" href="https://sasha-marieterehorst.me/en/">
+<link rel="alternate" hreflang="x-default" href="https://sasha-marieterehorst.me/">
+<style>
+:root{
+  --bg:#070b10; --panel:#0d1219; --line:#1c2836; --line2:#263449;
+  --text:#dbe4ee; --muted:#8fa3b8; --dim:#5d7189;
+  --green:#4ade80; --cyan:#38bdf8; --amber:#fbbf24; --red:#f87171;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.65;
+  background-image:radial-gradient(circle,rgba(148,163,184,.13) 1px,transparent 1px);background-size:22px 22px;}
+::selection{background:rgba(74,222,128,.28)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--green);text-decoration:underline}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,20px)}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:var(--red)} .dots i:nth-child(2){background:var(--amber)} .dots i:nth-child(3){background:var(--green)}
+.brand{font-family:var(--mono);font-size:.92rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.brand .path{color:var(--green)}
+nav{margin-left:auto;display:flex;gap:20px;font-family:var(--mono);font-size:.86rem}
+nav a{color:var(--muted)} nav a:hover{color:var(--text);text-decoration:none}
+nav a::before{content:"./";color:var(--dim)}
+nav a.lock{color:var(--dim)} nav a.lock::before{content:"$ ";color:var(--dim)}
+main{flex:1;display:flex;align-items:center;padding:104px 0 56px}
+.prompt{font-family:var(--mono);color:var(--green);font-size:.95rem}
+.cursor{display:inline-block;width:.62em;height:1.05em;background:var(--green);vertical-align:text-bottom;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-family:var(--mono);font-size:clamp(2.1rem,7vw,3.9rem);line-height:1.1;margin:16px 0 10px;letter-spacing:-.5px}
+h1 .accent{color:var(--green)}
+.role{font-family:var(--mono);color:var(--cyan);font-size:clamp(1rem,2.6vw,1.28rem);margin-bottom:16px}
+.lead{max-width:640px;color:var(--muted);font-size:1.05rem;margin-bottom:26px}
+.lead strong{color:var(--text)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{display:inline-block;font-family:var(--mono);font-size:.92rem;padding:11px 20px;border-radius:8px;border:1px solid var(--line2);color:var(--text);background:var(--panel)}
+.btn:hover{text-decoration:none;border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green);color:#04150a;border-color:var(--green);font-weight:700}
+.btn.primary:hover{background:#86efac;color:#04150a}
+footer{border-top:1px solid var(--line);padding:22px 0 26px;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+footer .g{color:var(--green)}
+footer p{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .topbar .wrap{height:auto;flex-wrap:wrap;gap:6px 10px;padding-top:9px;padding-bottom:9px}
+  .brand{font-size:.88rem}
+  nav{width:100%;order:3;overflow-x:auto;gap:16px;font-size:.82rem;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:0 0 auto}
+  main{padding-top:132px}
+}
+@media(max-width:560px){
+  .btn{flex:1 1 100%;min-width:0;max-width:100%;text-align:center;overflow-wrap:anywhere}
+  .lead{font-size:.98rem}
+}
+@media(max-width:380px){
+  .dots{display:none}
+  .brand{font-size:.82rem}
+  h1{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand"><span class="path">Sasha Marie te Rehorst</span></span>
+    <nav aria-label="Main navigation">
+      <a href="/en/portfolio.html">portfolio</a><!--ADMIN--><a href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>cv</a><a href="mailto:sasha.marieterehorst@gmail.com">contact</a><a href="/" hreflang="fr">fr</a><!--AUTH-->
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div>
+    <p class="prompt">$ whoami<span class="cursor" aria-hidden="true"></span></p>
+    <h1>Sasha Marie<br>te <span class="accent">Rehorst</span></h1>
+    <p class="role">systems · networks · cybersecurity</p>
+    <p class="lead">Welcome. This is a bit of my office: the portfolio, the CVs, and a way to reach me. Make yourself at home, have a look around, and if something catches your eye, write to me.</p>
+    <div class="btns">
+      <a class="btn primary" href="/en/portfolio.html">$ cd portfolio/</a>
+      <a class="btn" href="mailto:sasha.marieterehorst@gmail.com">e-mail ↗</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><span class="g">$</span> © <span id="year">2026</span> Sasha Marie te Rehorst</p>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -210,7 +210,7 @@
   }
 
   /* Le graphe est chargé depuis brain-data.json, régénéré par tools/brain-sync.py. */
-  fetch("/brain-data.json", { cache: "no-cache" })
+  fetch("/brain-data.json?v=" + Math.round(Date.now() / 60000), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then((d) => boot(d.nodes || [], d.links || [], d.updated))
     .catch(() => { const el = document.getElementById("brain-stats"); if (el) el.textContent = LANG === "en" ? "graph unavailable" : "graphe indisponible"; });

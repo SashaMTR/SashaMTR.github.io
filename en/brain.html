@@ -28,7 +28,7 @@
   body.atomized .atomtag{opacity:1;transform:translateX(-50%)}
   .atomtag b{display:block;font:600 12px/1.5 var(--mono);letter-spacing:.1em;color:var(--fg);text-transform:none}
   @media(max-width:640px){.atomtag{display:none}}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
   .k{font:11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .name{font:600 clamp(15px,2.2vw,19px)/1.2 var(--mono);color:#fff;margin-top:6px}
   .name .g{color:#4ade80}
@@ -42,7 +42,7 @@
   .bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#38bdf8);width:0;transition:width .8s ease}
   .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font:10px/1.6 var(--mono);color:var(--dim)}
   .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
-  .tools{display:flex;gap:6px;justify-content:flex-end;margin-top:12px;pointer-events:auto}
+  .tools{display:flex;flex:1 1 100%;gap:6px;justify-content:flex-end;margin-top:12px;pointer-events:auto}
   .tools input{width:min(190px,46vw);background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;
     color:var(--fg);font:11px/1 var(--mono);padding:8px 9px;outline:none}
   .tools input::placeholder{color:var(--dim)}
@@ -120,17 +120,17 @@
     .card{left:10px;right:10px;width:auto;bottom:clamp(88px,14vh,120px)}
   }
   @media(max-width:430px){
-    .top{flex-wrap:wrap;gap:6px}
-    .top>div:first-child{flex:1 1 100%}
+    /* petit ecran : le score reste en haut a droite, colle au nom ; sous lui
+       uniquement la date (le libelle "derniere poussee" est coupe) */
+    .top{flex-wrap:wrap;align-items:flex-start;gap:2px 10px}
+    .top>div:first-child{flex:1 1 0;min-width:0}
     .name{font-size:15px}
-    /* petit ecran : le score tient sur deux lignes fixes (label + chiffre, puis
-       la date) au lieu de se tasser sur une seule ligne qui se casse mal */
-    .score{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 7px;text-align:left;margin-top:8px}
-    .score b{display:inline;font-size:24px;line-height:1.1}
-    .score #upd{flex:1 1 100%;font-size:10.5px;line-height:1.7}
+    .score{flex:0 0 auto;display:block;text-align:right;margin-top:0}
+    .score b{display:inline;font-size:24px;line-height:1;margin-left:1px}
+    .score #upd{display:block;font-size:10.5px;line-height:1.6;margin-top:1px}
     /* la date de poussee est deja en haut : on evite quelle casse en bas */
     .counts .push{display:none}
-    .tools{flex:1 1 100%;margin-top:6px;gap:6px}
+    .tools{margin-top:6px;gap:6px}
     .tools input{width:auto;flex:1}
   }
 </style>
@@ -146,9 +146,8 @@
       <div class="k" id="build" style="margin-top:6px">mémoire en construction</div>
       <div class="k" id="origin" style="margin-top:4px;color:#7c8ea6">memory of my AI assistant, growing every session</div>
     </div>
-    <div class="score"><span id="lbl-score">complétude</span><b id="pct">0 %</b><span id="upd"></span>
-      <div class="tools"><input id="q" type="search" placeholder="chercher…" autocomplete="off" aria-label="chercher un neurone"><button id="pickbtn" type="button" aria-label="choisir une idée">idées</button><button id="lang" type="button" aria-label="langue">EN</button></div>
-    </div>
+    <div class="score"><span id="lbl-score">complétude</span><b id="pct">0 %</b><span id="upd"></span></div>
+    <div class="tools"><input id="q" type="search" placeholder="chercher…" autocomplete="off" aria-label="chercher un neurone"><button id="pickbtn" type="button" aria-label="choisir une idée">idées</button><button id="lang" type="button" aria-label="langue">EN</button></div>
   </div>
   <div class="bottom">
     <div>
@@ -279,7 +278,7 @@ const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{
     }
     const t = I18N[LANG];
     document.getElementById('lbl-score').textContent = t.score;
-    document.getElementById('upd').textContent = t.push + ' ' + DATA.updated;
+    document.getElementById('upd').textContent = DATA.updated;
     document.getElementById('counts').innerHTML = t.counts(ideas.length, links.length, DATA.updated);
     document.getElementById('hint').textContent = t.hint;
     document.getElementById('build').textContent = t.build;

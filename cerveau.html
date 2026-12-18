@@ -123,9 +123,14 @@
     .top{flex-wrap:wrap;gap:6px}
     .top>div:first-child{flex:1 1 100%}
     .name{font-size:15px}
-    .score{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:0 8px;text-align:right}
-    .score b{display:inline;font-size:26px}
-    .tools{flex:1 1 100%;margin-top:2px}
+    /* petit ecran : le score tient sur deux lignes fixes (label + chiffre, puis
+       la date) au lieu de se tasser sur une seule ligne qui se casse mal */
+    .score{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 7px;text-align:left;margin-top:8px}
+    .score b{display:inline;font-size:24px;line-height:1.1}
+    .score #upd{flex:1 1 100%;font-size:10.5px;line-height:1.7}
+    /* la date de poussee est deja en haut : on evite quelle casse en bas */
+    .counts .push{display:none}
+    .tools{flex:1 1 100%;margin-top:6px;gap:6px}
     .tools input{width:auto;flex:1}
   }
 </style>
@@ -261,11 +266,11 @@ const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{
     fr: {score:'complétude', build:'mémoire en construction', hint:'clique un neurone, l\'atome central d\'une couleur, ou choisis une idée · Échap pour revenir',
          ph:'chercher une idée…', btn:'EN', push:'dernière pousse', pick:'idées', pickTitle:'choisis une idée',
          molHint:'voir les atomes de cette couleur', molTag:(n)=>' · ' + n + ' atomes',
-         counts:(n,l,d)=>'<b>'+n+'</b> neurones · <b>'+l+'</b> liens · '+I18N.fr.push+' <b>'+d+'</b>'},
+         counts:(n,l,d)=>'<b>'+n+'</b> neurones · <b>'+l+'</b> liens<span class="push"> · '+I18N.fr.push+' <b>'+d+'</b></span>'},
     en: {score:'completeness', build:'memory under construction', hint:'click a neuron, the central atom of a colour, or pick an idea · Esc to go back',
          ph:'search an idea…', btn:'FR', push:'last push', pick:'ideas', pickTitle:'pick an idea',
          molHint:'see the atoms of this colour', molTag:(n)=>' · ' + n + ' atoms',
-         counts:(n,l,d)=>'<b>'+n+'</b> neurons · <b>'+l+'</b> links · '+I18N.en.push+' <b>'+d+'</b>'}
+         counts:(n,l,d)=>'<b>'+n+'</b> neurons · <b>'+l+'</b> links<span class="push"> · '+I18N.en.push+' <b>'+d+'</b></span>'}
   };
   const paint = () => {
     for (const n of nodes) {

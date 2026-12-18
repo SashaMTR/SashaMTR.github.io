@@ -33,7 +33,6 @@
   .name{font:600 clamp(15px,2.2vw,19px)/1.2 var(--mono);color:#fff;margin-top:6px}
   .name .g{color:#4ade80}
   .score{text-align:right}
-  .score b{display:block;font:600 clamp(26px,6vw,44px)/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums}
   .score span{font:11px/1.4 var(--mono);color:var(--dim)}
   .bottom{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
   .counts{font:11px/1.7 var(--mono);color:var(--dim)}
@@ -98,7 +97,7 @@
     pointer-events:auto;margin-bottom:2px}
   .back:hover,.back:focus-visible{color:#4ade80;outline:none}
   body.atomized .back{opacity:0;pointer-events:none;transition:opacity .3s}
-  @media(max-width:640px){.legend{display:none}.score b{font-size:30px}.bottom{gap:10px}}
+  @media(max-width:640px){.legend{display:none}.bottom{gap:10px}}
   /* ecran court (telephone en paysage) : on garde l'essentiel, le decor part */
   @media(max-height:520px){
     .spin,.legend,.hint{display:none}
@@ -108,7 +107,6 @@
     .k{font-size:9.5px}
     .name{font-size:14px;margin-top:2px}
     #build{display:none}
-    .score b{font-size:24px}
     .score span{font-size:9.5px}
     .tools{margin-top:4px}
     .bottom{gap:6px}
@@ -126,7 +124,6 @@
     .top>div:first-child{flex:1 1 0;min-width:0}
     .name{font-size:15px}
     .score{flex:0 0 auto;display:block;text-align:right;margin-top:0}
-    .score b{display:inline;font-size:24px;line-height:1;margin-left:1px}
     .score #upd{display:block;font-size:10.5px;line-height:1.6;margin-top:1px}
     /* la date de poussee est deja en haut : on evite quelle casse en bas */
     .counts .push{display:none}
@@ -146,7 +143,7 @@
       <div class="k" id="build" style="margin-top:6px">mémoire en construction</div>
       <div class="k" id="origin" style="margin-top:4px;color:#7c8ea6">mémoire de mon assistante IA, qui grandit à chaque session</div>
     </div>
-    <div class="score"><span id="lbl-score">complétude</span><b id="pct">0 %</b><span id="upd"></span></div>
+    <div class="score"><span id="upd"></span></div>
     <div class="tools"><input id="q" type="search" placeholder="chercher…" autocomplete="off" aria-label="chercher un neurone"><button id="pickbtn" type="button" aria-label="choisir une idée">idées</button><button id="lang" type="button" aria-label="langue">EN</button></div>
   </div>
   <div class="bottom">
@@ -262,11 +259,11 @@ const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{
   const norm = (s) => String(s).toLowerCase();
   const match = (n) => !SQ || norm(n.label + ' ' + n.desc + ' ' + n.tags.join(' ')).includes(SQ);
   const I18N = {
-    fr: {score:'complétude', build:'mémoire en construction', hint:'clique un neurone, l\'atome central d\'une couleur, ou choisis une idée · Échap pour revenir',
+    fr: {build:'mémoire en construction', hint:'clique un neurone, l\'atome central d\'une couleur, ou choisis une idée · Échap pour revenir',
          ph:'chercher une idée…', btn:'EN', push:'dernière pousse', pick:'idées', pickTitle:'choisis une idée',
          molHint:'voir les atomes de cette couleur', molTag:(n)=>' · ' + n + ' atomes',
          counts:(n,l,d)=>'<b>'+n+'</b> neurones · <b>'+l+'</b> liens<span class="push"> · '+I18N.fr.push+' <b>'+d+'</b></span>'},
-    en: {score:'completeness', build:'memory under construction', hint:'click a neuron, the central atom of a colour, or pick an idea · Esc to go back',
+    en: {build:'memory under construction', hint:'click a neuron, the central atom of a colour, or pick an idea · Esc to go back',
          ph:'search an idea…', btn:'FR', push:'last push', pick:'ideas', pickTitle:'pick an idea',
          molHint:'see the atoms of this colour', molTag:(n)=>' · ' + n + ' atoms',
          counts:(n,l,d)=>'<b>'+n+'</b> neurons · <b>'+l+'</b> links<span class="push"> · '+I18N.en.push+' <b>'+d+'</b></span>'}
@@ -277,7 +274,6 @@ const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{
       n.desc = (n.D && (n.D[LANG] || n.D.fr)) || '';
     }
     const t = I18N[LANG];
-    document.getElementById('lbl-score').textContent = t.score;
     document.getElementById('upd').textContent = DATA.updated;
     document.getElementById('counts').innerHTML = t.counts(ideas.length, links.length, DATA.updated);
     document.getElementById('hint').textContent = t.hint;
@@ -384,7 +380,6 @@ const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{
 
   // --- HUD ------------------------------------------------------------------
   const pct = Math.round(100 * nodes.filter(n=>n.L.fr.length>0 && n.D.fr && n.D.fr.length>60).length / nodes.length);
-  document.getElementById('pct').textContent = pct + ' %';
   document.getElementById('prog').style.width = pct + '%';
   paint();
   document.getElementById('lang').onclick = () => {

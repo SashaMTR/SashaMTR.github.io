@@ -27,7 +27,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DATA = REPO / "brain-data.json"
+# Source unique : le prototype prive. Les pages publiques en sont generees
+# par tools/brain-build.py, on ne duplique donc plus de brain-data.json.
+BRAIN = REPO.parent / "labo-brain" / "index.html"
+DATA_RE = re.compile(r"const DATA = (\{.*?\});", re.S)
 GH_USER = "SashaMTR"
 HOME = Path.home()
 MEM_DIR = HOME / ".local/share/opencode/files/memory"
@@ -48,17 +51,20 @@ def log(msg: str) -> None:
     print(f"[brain-sync] {msg}", flush=True)
 
 
-def dumps(data: dict) -> str:
-    """Un neurone par ligne : les diffs git restent lisibles neurone par neurone."""
-    head = json.dumps({"updated": data["updated"]}, ensure_ascii=False)[:-1]
-    nodes = ",\n".join("  " + json.dumps(n, ensure_ascii=False) for n in data["nodes"])
-    links = ", ".join(json.dumps(l) for l in data["links"])
-    return f'{head}, "nodes": [\n{nodes}\n ],\n "links": [\n  {links}\n ]\n}}\n'
+def load_data() -> dict:
+    m = DATA_RE.search(BRAIN.read_text(encoding="utf-8"))
+    if not m:
+        sys.exit("DATA introuvable dans labo-brain/index.html")
+    return json.loads(m.group(1))
 
 
-def slug(text: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s or "projet"
+def save_data(data: dict) -> None:
+    """Ecrit le bloc DATA dans le prototype (une seule source de verite)."""
+    html = BRAIN.read_text(encoding="utf-8")
+    block = "const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
+    html = DATA_RE.sub(lambda _: block, html, count=1)
+    BRAIN.write_text(html, encoding="utf-8")
+    subprocess.run([sys.executable, str(REPO / "tools" / "brain-build.py")], check=True)
 
 
 def gh_repos() -> list[dict]:
@@ -116,7 +122,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    data = json.loads(DATA.read_text())
+    data = load_data()
     nodes: list[dict] = data["nodes"]
     links: list[list[str]] = data["links"]
     by_repo = {r: n for n in nodes if (r := repo_of(n))}
@@ -188,7 +194,7 @@ def main() -> int:
     if changed:
         data["updated"] = date.today().isoformat()
         if not args.dry_run:
-            DATA.write_text(dumps(data))
+            save_data(data)
         log(f"graphe : {len(nodes)} neurones, {len(links)} liens -> {data['updated']}")
     else:
         log("graphe inchange")
@@ -198,7 +204,7 @@ def main() -> int:
 
     # 4. publication
     if changed and args.publish and not args.dry_run:
-        subprocess.run(["git", "-C", str(REPO), "add", "brain-data.json"], check=True)
+        subprocess.run(["git", "-C", str(REPO), "add", "cerveau.html", "en/brain.html"], check=True)
         msg = f"Brain: sync {len(nodes)} neurons"
         subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", msg], check=True)
         subprocess.run(["git", "-C", str(REPO), "push", "-q", "origin", "HEAD:main"], check=True)

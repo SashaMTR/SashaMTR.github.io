@@ -148,12 +148,12 @@ section[id]{scroll-margin-top:76px}
 }
 
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-</style>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}
+
 /* Barre : jamais de nom tronque ni de nav qui deborde. */
 .topbar .wrap{min-height:58px;height:auto;flex-wrap:wrap;gap:6px 18px;padding-top:8px;padding-bottom:8px}
-.brand{flex:0 1 auto}
-nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
+.brand{flex:0 1 auto;white-space:nowrap}
+nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 13px}
+nav a{white-space:nowrap}
 @media(max-width:900px){
   .dots{flex:0 0 auto}
   .brand{font-size:.88rem;max-width:calc(100% - 60px)}
@@ -163,7 +163,8 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
   main{padding-top:118px}
   .hero{padding-top:118px}
 }
-</style></noscript>
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <header class="topbar">
@@ -171,7 +172,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="brand"><span class="w">Sasha</span> <span class="path">MARIE te REHORST</span> Portfolio</span>
     <nav aria-label="Navigation principale">
-      <a href="/">accueil</a><a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a><a href="/en/portfolio.html" hreflang="en">en</a>
+      <a href="/">accueil</a><a href="#a-propos">à propos</a><a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a><a href="/en/portfolio.html" hreflang="en">en</a>
     </nav>
   </div>
 </header>
@@ -183,6 +184,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
     <p class="lead">Après un <strong>BTS CIEL</strong>, je prépare une <strong>prépa ATS</strong> et je recherche une <strong>alternance pour septembre 2027</strong> en administration systèmes et réseaux. À côté de la formation, je construis et j’automatise mes propres infrastructures Linux : packaging Arch/AUR, pipelines CI, auto-hébergement, durcissement système.</p>
     <div class="btns">
       <a class="btn primary" href="#projets">$ ls ~/projets</a>
+      <a class="btn" href="/cerveau.html">$ cd cerveau/</a>
       <a class="btn" href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>CV — format pro (PDF) ↓</a>
       <a class="btn" href="CV-Sasha-Marie-te-Rehorst-2027-classique.pdf" download>CV — format classique (PDF) ↓</a>
       <a class="btn" href="https://www.linkedin.com/in/sasha-marie-te-rehorst" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -196,8 +198,33 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
     </div>
   </div>
 
+  <section id="a-propos" class="reveal">
+    <h2 class="sec-title"><span class="n">01</span> — À propos</h2>
+    <div class="rule"></div>
+    <p class="sec-sub">Ce portfolio pousse avec moi. Mon assistante IA garde la mémoire de ce qu'on construit ensemble — chaque projet, chaque compétence, chaque trait de caractère — et le cerveau en est la carte. Rien n'est figé : la mémoire se met à jour à chaque session, donc le graphe aussi.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/cerveau</span></div>
+        <div class="card-body">
+          <h3>Le cerveau</h3>
+          <p>Un graphe 3D de ma mémoire, en accès libre : chaque neurone se clique, s'ouvre en molécule par thème, et sa fiche dit ce qu'il y a derrière. Même navigation au doigt, à la souris ou au clavier.</p>
+          <div class="tags"><span class="tag">canvas</span><span class="tag">3D</span><span class="tag">tactile</span><span class="tag">FR / EN</span></div>
+          <div class="links"><a href="/cerveau.html">entrer dans le cerveau ↗</a><a href="/en/brain.html" hreflang="en">in English ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="p">~/memoire</span></div>
+        <div class="card-body">
+          <h3>Mémoire évolutive</h3>
+          <p>C'est le résultat direct de la mémoire de mon IA, pas une liste écrite à la main. Les projets et les apprentissages y entrent au fil des sessions, les liens se recousent, et la complétude affichée bouge : ce que vous voyez n'est qu'un instantané.</p>
+          <div class="tags"><span class="tag">mémoire</span><span class="tag">auto-généré</span><span class="tag">évolutif</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="profil" class="reveal">
-    <h2 class="sec-title"><span class="n">01</span> — Profil</h2>
+    <h2 class="sec-title"><span class="n">02</span> — Profil</h2>
     <div class="rule"></div>
     <p class="sec-sub">Mon fil conducteur : comprendre comment les systèmes tiennent ensemble — et les rendre fiables, automatisés et sécurisés. Quelques expériences concrètes :</p>
     <div class="exp">
@@ -217,7 +244,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
   </section>
 
   <section id="projets" class="reveal">
-    <h2 class="sec-title"><span class="n">02</span> — Projets</h2>
+    <h2 class="sec-title"><span class="n">03</span> — Projets</h2>
     <div class="rule"></div>
     <p class="sec-sub">Tous mes dépôts publics, du packaging système automatisé aux projets de formation en C/C++.</p>
     <div class="grid">
@@ -277,7 +304,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
   </section>
 
   <section id="competences" class="reveal">
-    <h2 class="sec-title"><span class="n">03</span> — Compétences</h2>
+    <h2 class="sec-title"><span class="n">04</span> — Compétences</h2>
     <div class="rule"></div>
     <div class="skills">
       <div class="skill-box">
@@ -318,7 +345,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
   </section>
 
   <section id="parcours" class="reveal">
-    <h2 class="sec-title"><span class="n">04</span> — Parcours</h2>
+    <h2 class="sec-title"><span class="n">05</span> — Parcours</h2>
     <div class="rule"></div>
     <div class="timeline">
       <div class="step">
@@ -341,7 +368,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
 
 
   <section id="labo" class="reveal">
-    <h2 class="sec-title"><span class="n">05</span> — Labo</h2>
+    <h2 class="sec-title"><span class="n">06</span> — Labo</h2>
     <div class="rule"></div>
     <p class="sec-sub">Mon infrastructure personnelle, documentée publiquement : un poste Arch/CachyOS, un serveur auto-hébergé et un accès distant permanent. Le code et les choix techniques sont sur <a href="https://github.com/SashaMTR/homelab" target="_blank" rel="noopener">github.com/SashaMTR/homelab</a>.</p>
     <div class="grid">
@@ -373,7 +400,7 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
     </div>
   </section>
   <section id="contact" class="reveal">
-    <h2 class="sec-title"><span class="n">06</span> — Contact</h2>
+    <h2 class="sec-title"><span class="n">07</span> — Contact</h2>
     <div class="rule"></div>
     <div class="contact">
       <code>$ ./contacter.sh --canal=au-choix</code>

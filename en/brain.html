@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sasha Marie te Rehorst's brain: her projects, skills and personality as a 3D network. Every neuron is clickable. A graph that grows with her memory.">
+<meta name="theme-color" content="#04060b">
+<link rel="canonical" href="https://sasha-marieterehorst.me/en/brain.html">
+<link rel="alternate" hreflang="fr" href="https://sasha-marieterehorst.me/cerveau.html">
+<link rel="alternate" hreflang="en" href="https://sasha-marieterehorst.me/en/brain.html">
+<link rel="alternate" hreflang="x-default" href="https://sasha-marieterehorst.me/cerveau.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The brain — Sasha Marie te Rehorst">
+<meta property="og:description" content="Sasha Marie te Rehorst's brain: her projects, skills and personality as a 3D network. Every neuron is clickable. A graph that grows with her memory.">
+<meta property="og:url" content="https://sasha-marieterehorst.me/en/brain.html">
+
+<title>The brain — Sasha Marie te Rehorst</title>
+<style>
+  :root{--bg:#04060b;--fg:#dbe4ee;--dim:#5d7189;--line:#16202e;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:var(--sans)}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .hud{position:fixed;inset:0;pointer-events:none;padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;transition:opacity .45s ease}
+  body.atomized .hud{opacity:.28}
+  .atomtag{position:fixed;left:50%;bottom:clamp(64px,9vh,96px);transform:translateX(-50%) translateY(6px);opacity:0;
+    font:10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;pointer-events:none;
+    transition:opacity .4s ease .15s,transform .4s ease .15s}
+  body.atomized .atomtag{opacity:1;transform:translateX(-50%)}
+  .atomtag b{display:block;font:600 12px/1.5 var(--mono);letter-spacing:.1em;color:var(--fg);text-transform:none}
+  @media(max-width:640px){.atomtag{display:none}}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .k{font:11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .name{font:600 clamp(15px,2.2vw,19px)/1.2 var(--mono);color:#fff;margin-top:6px}
+  .name .g{color:#4ade80}
+  .score{text-align:right}
+  .score b{display:block;font:600 clamp(26px,6vw,44px)/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums}
+  .score span{font:11px/1.4 var(--mono);color:var(--dim)}
+  .bottom{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+  .counts{font:11px/1.7 var(--mono);color:var(--dim)}
+  .counts b{color:var(--fg);font-weight:600}
+  .bar{width:min(420px,100%);height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#38bdf8);width:0;transition:width .8s ease}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font:10px/1.6 var(--mono);color:var(--dim)}
+  .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .tools{display:flex;gap:6px;justify-content:flex-end;margin-top:12px;pointer-events:auto}
+  .tools input{width:min(190px,46vw);background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;
+    color:var(--fg);font:11px/1 var(--mono);padding:8px 9px;outline:none}
+  .tools input::placeholder{color:var(--dim)}
+  .tools input:focus{border-color:#4ade80}
+  .tools button{background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;color:var(--dim);
+    font:10px/1 var(--mono);letter-spacing:.1em;padding:8px 9px;cursor:pointer}
+  .tools button:hover{color:#fff;border-color:#4ade80}
+  .spin{display:flex;align-items:center;gap:9px;margin-top:11px;pointer-events:auto;
+    font:10px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+  .spin input[type=range]{width:min(170px,44vw);accent-color:#4ade80;background:transparent;cursor:pointer}
+  .spin span{min-width:42px;text-align:right;color:var(--fg);font-variant-numeric:tabular-nums}
+  .spin button{background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;color:var(--dim);
+    font:10px/1 var(--mono);letter-spacing:.08em;padding:6px 8px;cursor:pointer}
+  .spin button.on{color:#04060b;background:#4ade80;border-color:#4ade80}
+  .zoom{display:flex;align-items:center;gap:6px;margin-top:9px;pointer-events:auto;
+    font:10px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+  .zoom button{background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;color:var(--dim);
+    font:10px/1 var(--mono);letter-spacing:.08em;padding:6px 8px;cursor:pointer}
+  .zoom button:hover{color:#fff;border-color:#4ade80}
+  .zoom span{min-width:46px;text-align:center;color:var(--fg);font-variant-numeric:tabular-nums}
+  #pickbtn{background:rgba(8,12,19,.9);border:1px solid var(--line);border-radius:8px;color:#4ade80;
+    font:10px/1 var(--mono);letter-spacing:.1em;padding:8px 9px;cursor:pointer}
+  #pickbtn.on{background:#4ade80;border-color:#4ade80;color:#04060b}
+  #picker{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:min(62vh,520px);overflow:auto;
+    background:rgba(6,9,15,.97);border-top:1px solid var(--line);backdrop-filter:blur(10px);
+    padding:16px clamp(14px,3vw,26px) 24px;transform:translateY(101%);transition:transform .28s ease;pointer-events:auto}
+  #picker.on{transform:none}
+  #picker h3{font:600 11px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  #picker h3 button{background:none;border:0;color:var(--dim);font:18px/1 var(--mono);cursor:pointer;padding:2px 8px}
+  .pgrp{margin-bottom:14px}
+  .pgrp[hidden]{display:none}
+  .pgrp>.t{font:10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  .pgrp>.t i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .pchips{display:flex;flex-wrap:wrap;gap:6px}
+  .pchips button{background:rgba(10,15,24,.9);border:1px solid var(--line);border-radius:18px;color:var(--fg);
+    font:11px/1 var(--mono);padding:10px 13px;cursor:pointer}
+  .pchips button:hover,.pchips button:focus-visible{border-color:#4ade80;color:#fff;outline:none}
+  .pchips button[hidden]{display:none}
+  .card{position:fixed;pointer-events:auto;right:clamp(12px,3vw,26px);bottom:clamp(74px,12vh,110px);width:min(340px,calc(100% - 24px));
+    background:rgba(8,12,19,.94);border:1px solid var(--line);border-radius:12px;padding:16px 18px;backdrop-filter:blur(8px);
+    transform:translateY(8px);opacity:0;transition:.22s;}
+  .card.on{transform:none;opacity:1}
+  .card h2{font:600 15px/1.3 var(--mono);color:#fff;margin-bottom:2px}
+  .card .g{font:10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .card p{font-size:13.5px;line-height:1.6;color:#c8d4e2;margin-top:10px}
+  .card .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .card .tags span{font:10px/1 var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+  .card button{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--dim);font:16px/1 var(--mono);cursor:pointer;padding:6px}
+  .hint{font:11px/1.6 var(--mono);color:var(--dim);margin-top:10px;max-width:100%;overflow-wrap:anywhere}
+  .bottom>div{min-width:0}
+  .back{display:inline-block;font:10px/1.6 var(--mono);letter-spacing:.1em;color:var(--dim);text-decoration:none;
+    pointer-events:auto;margin-bottom:2px}
+  .back:hover,.back:focus-visible{color:#4ade80;outline:none}
+  body.atomized .back{opacity:0;pointer-events:none;transition:opacity .3s}
+  @media(max-width:640px){.legend{display:none}.score b{font-size:30px}.bottom{gap:10px}}
+  /* ecran court (telephone en paysage) : on garde l'essentiel, le decor part */
+  @media(max-height:520px){
+    .spin,.legend,.hint{display:none}
+    .hud{padding:9px 14px}
+    .top{align-items:center}
+    .top .k{display:none}
+    .k{font-size:9.5px}
+    .name{font-size:14px;margin-top:2px}
+    #build{display:none}
+    .score b{font-size:24px}
+    .score span{font-size:9.5px}
+    .tools{margin-top:4px}
+    .bottom{gap:6px}
+    .counts{font-size:10px}
+    .card{bottom:10px}
+    .atomtag{display:none}
+  }
+  @media(max-width:520px){
+    .card{left:10px;right:10px;width:auto;bottom:clamp(88px,14vh,120px)}
+  }
+  @media(max-width:430px){
+    .top{flex-wrap:wrap;gap:6px}
+    .top>div:first-child{flex:1 1 100%}
+    .name{font-size:15px}
+    .score{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:0 8px;text-align:right}
+    .score b{display:inline;font-size:26px}
+    .tools{flex:1 1 100%;margin-top:2px}
+    .tools input{width:auto;flex:1}
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="hud">
+  <div class="top">
+    <div>
+      <a class="back" id="back" href="https://sasha-marieterehorst.me/en/portfolio.html#about">← portfolio</a>
+      <div class="k">second brain</div>
+      <div class="name"><span style="color:#fff">Sasha</span> <span class="g">MARIE te REHORST</span></div>
+      <div class="k" id="build" style="margin-top:6px">mémoire en construction</div>
+      <div class="k" id="origin" style="margin-top:4px;color:#7c8ea6">memory of my AI assistant, growing every session</div>
+    </div>
+    <div class="score"><span id="lbl-score">complétude</span><b id="pct">0 %</b><span id="upd"></span>
+      <div class="tools"><input id="q" type="search" placeholder="chercher…" autocomplete="off" aria-label="chercher un neurone"><button id="pickbtn" type="button" aria-label="choisir une idée">idées</button><button id="lang" type="button" aria-label="langue">EN</button></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div>
+      <div class="counts" id="counts"></div>
+      <div class="bar" style="margin-top:8px"><i id="prog"></i></div>
+      <div class="spin"><input id="spd" type="range" min="0" max="200" step="5" value="100" aria-label="vitesse de rotation"><span id="spdv">100 %</span><button id="slow" type="button" aria-label="rotation lente">lent</button></div>
+      <div class="zoom"><button id="zout" type="button" aria-label="dézoomer">−</button><button id="zv" type="button" aria-label="réinitialiser le zoom">100 %</button><button id="zin" type="button" aria-label="zoomer">+</button><span>zoom</span></div>
+      <div class="hint" id="hint">clique un neurone pour lire sa fiche</div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+<div id="picker" role="dialog" aria-label="choisir une idée">
+  <h3><span id="ptitle">choisis une idée</span><button id="pclose" type="button" aria-label="fermer">×</button></h3>
+  <div id="plist"></div>
+</div>
+<div class="atomtag" id="atomtag" aria-hidden="true"></div>
+<div class="card" id="card" role="dialog" aria-live="polite">
+  <button id="close" aria-label="fermer">×</button>
+  <div class="g" id="cg"></div>
+  <h2 id="ct"></h2>
+  <p id="cd"></p>
+  <div class="tags" id="ctg"></div>
+</div>
+<script>
+const DATA = {"updated":"2026-12-18","nodes":[{"id":"sasha","g":"root","label":{"fr":"Sasha","en":"Sasha"},"desc":{"fr":"Sasha Marie te Rehorst — vingt ans, le Tarn, l'informatique. Ce cerveau n'est pas une liste de projets : c'est moi, en réseau — mes origines, mes valeurs, ce que j'apprends et ce que je construis.","en":"Sasha Marie te Rehorst — twenty, from the Tarn, into computing. This brain is not a list of projects: it is me, as a network — my roots, my values, what I learn and what I build."},"tags":[],"since":"2026-12-18"},{"id":"contact","g":"root","label":{"fr":"Contact","en":"Contact"},"desc":{"fr":"Une question, une alternance à proposer ? Écris-moi, je réponds vite.","en":"A question, a work-study offer? Write to me, I answer fast."},"tags":[],"since":"2026-12-18"},{"id":"ciel","g":"study","label":{"fr":"BTS CIEL","en":"BTS CIEL (French HND)"},"desc":{"fr":"BTS Informatique et Réseaux : systèmes, réseaux, développement d'applications. Projets en C et C++ (CTris, SporeSimulation).","en":"French two-year degree in IT and networks: systems, networking, app development. C and C++ projects (CTris, SporeSimulation)."},"tags":["formation"],"since":"2026-12-18"},{"id":"ats","g":"study","label":{"fr":"Prépa ATS","en":"ATS prep"},"desc":{"fr":"Préparation au parcours d'ingénieur, en cours. Objectif : une formation en alternance dans les systèmes et réseaux.","en":"Engineering-track preparation, in progress. Goal: a work-study degree in systems and networks."},"tags":["formation","en cours"],"since":"2026-12-18"},{"id":"alt2027","g":"study","label":{"fr":"Alternance 2027","en":"Work-study 2027"},"desc":{"fr":"Recherche une alternance pour septembre 2027 : administration systèmes et réseaux, infrastructure, cybersécurité, région toulousaine.","en":"Looking for a September 2027 work-study placement: systems and network administration, infrastructure, cybersecurity, Toulouse area."},"tags":["objectif"],"since":"2026-12-18"},{"id":"arch","g":"systems","label":{"fr":"Arch / CachyOS","en":"Arch / CachyOS"},"desc":{"fr":"Mon poste quotidien : Arch Linux et CachyOS, tenus à jour, scriptés, avec timers systemd pour que rien ne tombe.","en":"My daily driver: Arch Linux and CachyOS, kept current, scripted, with systemd timers so nothing goes down."},"tags":["Linux"],"since":"2026-12-18"},{"id":"nixos","g":"systems","label":{"fr":"NixOS","en":"NixOS"},"desc":{"fr":"Environnements reproductibles : une configuration déclarée, reconstruite à l'identique à chaque fois.","en":"Reproducible environments: one declared config, rebuilt identically every time."},"tags":["Linux","déclaratif"],"since":"2026-12-18"},{"id":"aur","g":"systems","label":{"fr":"Packaging AUR","en":"AUR packaging"},"desc":{"fr":"Je maintiens des paquets Arch (PKGBUILD, publication AUR) construits automatiquement depuis les dépôts amont.","en":"I maintain Arch packages (PKGBUILD, AUR publishing) built automatically from upstream repos."},"tags":["PKGBUILD"],"since":"2026-12-18"},{"id":"systemd","g":"systems","label":{"fr":"systemd","en":"systemd"},"desc":{"fr":"Services, timers, watchdogs et anti-veille : l'infrastructure qui tourne toute seule, vérifiée par des logs.","en":"Services, timers, watchdogs and anti-sleep units: infrastructure that runs itself, proven by logs."},"tags":["automatisation"],"since":"2026-12-18"},{"id":"hardening","g":"systems","label":{"fr":"Durcissement","en":"Hardening"},"desc":{"fr":"Durcissement SSH et système : moindre privilège, mises à jour suivies, exposition minimale.","en":"SSH and system hardening: least privilege, tracked updates, minimal exposure."},"tags":["sécurité"],"since":"2026-12-18"},{"id":"tailscale","g":"network","label":{"fr":"Tailscale","en":"Tailscale"},"desc":{"fr":"Maillage privé entre mes machines et mon téléphone, joignable partout sans ouvrir de ports.","en":"Private mesh between my machines and my phone, reachable anywhere without opening ports."},"tags":["VPN"],"since":"2026-12-18"},{"id":"vpn","g":"network","label":{"fr":"VPN perso","en":"Personal VPN"},"desc":{"fr":"Xray VLESS+Reality et Hysteria2, servi à mon téléphone : accès distant permanent, testé et surveillé.","en":"Xray VLESS+Reality and Hysteria2, served to my phone: permanent remote access, tested and monitored."},"tags":["Xray","Hysteria2"],"since":"2026-12-18"},{"id":"nextcloud","g":"network","label":{"fr":"Nextcloud","en":"Nextcloud"},"desc":{"fr":"Auto-hébergement de mes fichiers et calendriers sur mon propre serveur.","en":"Self-hosted files and calendars on my own server."},"tags":["auto-hébergement"],"since":"2026-12-18"},{"id":"wsus","g":"network","label":{"fr":"Diagnostic WSUS","en":"WSUS diagnosis"},"desc":{"fr":"Stage Sensitive Lab : cascade de mises à jour WSUS défaillante, diagnostiquée jusqu'à la panne racine.","en":"Sensitive Lab internship: a broken WSUS update cascade, diagnosed down to the root cause."},"tags":["Windows Server","stage"],"since":"2026-12-18"},{"id":"c","g":"dev","label":{"fr":"C","en":"C"},"desc":{"fr":"Programmation système et jeux, de façon modulaire : Tetris en C pour le BTS.","en":"Systems and game programming, modular style: Tetris in C for my degree."},"tags":["C"],"since":"2026-12-18"},{"id":"cpp","g":"dev","label":{"fr":"C++20 / SFML","en":"C++20 / SFML"},"desc":{"fr":"Simulation d'écosystème 2D où des créatures évoluent et survivent.","en":"2D ecosystem simulation where creatures evolve and survive."},"tags":["C++"],"since":"2026-12-18"},{"id":"qml","g":"dev","label":{"fr":"QML / Quickshell","en":"QML / Quickshell"},"desc":{"fr":"Shell de bureau entièrement personnalisé, réglable depuis sa propre application de paramètres.","en":"Fully custom desktop shell, configurable from its own settings app."},"tags":["QML"],"since":"2026-12-18"},{"id":"bash","g":"dev","label":{"fr":"Bash","en":"Bash"},"desc":{"fr":"Scripts du quotidien : builds, sauvegardes, bump de version, surveillance.","en":"Everyday scripts: builds, backups, version bumps, monitoring."},"tags":["scripting"],"since":"2026-12-18"},{"id":"git","g":"dev","label":{"fr":"Git","en":"Git"},"desc":{"fr":"Versionnement au quotidien, commits courts en anglais, historique propre.","en":"Daily version control, short English commits, clean history."},"tags":["Git"],"since":"2026-12-18"},{"id":"ci","g":"dev","label":{"fr":"GitHub Actions","en":"GitHub Actions"},"desc":{"fr":"Pipelines CI : détection de commits amont, build en conteneur propre, release et publication automatique.","en":"CI pipelines: upstream commit detection, clean container builds, automatic release and publishing."},"tags":["CI/CD"],"since":"2026-12-18"},{"id":"opencode-git","g":"projects","label":{"fr":"opencode-git","en":"opencode-git"},"desc":{"fr":"Paquet AUR d'OpenCode construit depuis la branche dev amont : bump automatique, build isolé, publication du binaire.","en":"AUR package of OpenCode built from the upstream dev branch: automatic bump, isolated build, binary publishing."},"tags":["AUR","CI"],"since":"2026-12-18"},{"id":"opencode-desktop","g":"projects","label":{"fr":"opencode-desktop","en":"opencode-desktop"},"desc":{"fr":"Paquet AUR du client desktop OpenCode, reconstruit après son import dans le monorepo amont.","en":"AUR package of the OpenCode desktop client, rebuilt after it moved into the upstream monorepo."},"tags":["AUR"],"since":"2026-12-18"},{"id":"lyne-dots","g":"projects","label":{"fr":"lyne-dots","en":"lyne-dots"},"desc":{"fr":"Bureau Hyprland sur mesure pour Arch : barres, widgets, thème, tout réglable dans l'app.","en":"Custom Hyprland desktop for Arch: bars, widgets, theme, all configurable in-app."},"tags":["Hyprland"],"since":"2026-12-18"},{"id":"spore","g":"projects","label":{"fr":"SporeSimulation","en":"SporeSimulation"},"desc":{"fr":"Écosystème artificiel en C++20 / SFML 3 : des créatures évoluent et survivent.","en":"Artificial ecosystem in C++20 / SFML 3: creatures evolve and survive."},"tags":["C++"],"since":"2026-12-18"},{"id":"ctris","g":"projects","label":{"fr":"CTris","en":"CTris"},"desc":{"fr":"Tetris écrit en C, modulaire et structuré, projet du BTS CIEL.","en":"Tetris written in C, modular and structured, a BTS CIEL project."},"tags":["C"],"since":"2026-12-18"},{"id":"homelab","g":"projects","label":{"fr":"homelab","en":"homelab"},"desc":{"fr":"Infrastructure personnelle documentée publiquement : poste, serveur auto-hébergé, accès distant permanent.","en":"Publicly documented personal infrastructure: workstation, self-hosted server, permanent remote access."},"tags":["infra"],"since":"2026-12-18"},{"id":"site","g":"projects","label":{"fr":"site","en":"website"},"desc":{"fr":"Ce site : terminal, statique, bilingue, servi depuis un petit serveur maison synchronisé par git.","en":"This site: terminal style, static, bilingual, served from a small home server synced by git."},"tags":["HTML","CSS"],"since":"2026-12-18"},{"id":"librairie","g":"projects","label":{"fr":"Infrastructure librairie","en":"Bookshop infrastructure"},"desc":{"fr":"Projet de groupe BTS : mise en place et administration de l'infrastructure d'une librairie indépendante — poste, réseau, services, au quotidien.","en":"BTS group project: setting up and running the IT infrastructure of an independent bookshop — workstation, network, services, day to day."},"tags":["BTS","Scrum"],"since":"2026-12-18"},{"id":"scrum","g":"soft","label":{"fr":"Chef de groupe","en":"Team lead"},"desc":{"fr":"Projet de groupe BTS : j'organisais les tâches selon les préférences de chacun, méthode Scrum, suivi sur Jira.","en":"BTS group project: I organised tasks around each person's preferences, Scrum method, tracked in Jira."},"tags":["Scrum","Jira"],"since":"2026-12-18"},{"id":"curiosity","g":"soft","label":{"fr":"Curiosité","en":"Curiosity"},"desc":{"fr":"Je comprends un système en le cassant et en le reconstruisant : c'est comme ça que je suis arrivée au packaging, aux VPN et à l'auto-hébergement.","en":"I understand a system by breaking it and rebuilding it: that is how I got into packaging, VPNs and self-hosting."},"tags":["apprentissage"],"since":"2026-12-18"},{"id":"opencode-rune-git","g":"projects","label":{"fr":"opencode-rune-git","en":"opencode-rune-git"},"desc":{"fr":"Depot public en Shell, derniere activite le 2026-12-13.","en":"Public repository in Shell, last activity 2026-12-13."},"tags":["Shell","GitHub"],"since":"2026-12-13"},{"id":"spore2d","g":"projects","label":{"fr":"Spore2D","en":"Spore2D"},"desc":{"fr":"Depot public en C++, derniere activite le 2026-01-07.","en":"Public repository in C++, last activity 2026-01-07."},"tags":["C++","GitHub"],"since":"2026-01-07"},{"id":"me-origines","g":"me","label":{"fr":"Origines","en":"Roots"},"desc":{"fr":"Villemur-sur-Tarn, dans le Tarn, et les cours à Albi. Un village, un lycée, puis Louis Rascol : je reste attachée au coin et j'y retourne dès que je peux.","en":"Villemur-sur-Tarn in the Tarn, classes in Albi. A village, a high school, then Louis Rascol: I stay attached to the place and go back whenever I can."},"tags":["Tarn","Albi"],"since":"2026-12-18"},{"id":"me-langues","g":"me","label":{"fr":"Langues","en":"Languages"},"desc":{"fr":"Français langue maternelle, anglais B2 : assez pour lire de la documentation et suivre une réunion, pas encore pour improviser une négociation. J'apprends surtout en lisant et en écoutant.","en":"Native French, English B2: enough to read documentation and follow a meeting, not yet to improvise a negotiation. I mostly learn by reading and listening."},"tags":["FR","EN"],"since":"2026-12-18"},{"id":"me-permis","g":"me","label":{"fr":"Permis B","en":"Driving licence"},"desc":{"fr":"Permis B en poche, pas encore de voiture : train, vélo, marche, et un emploi du temps construit autour des horaires.","en":"Driving licence done, no car yet: train, bike, walking, and a schedule built around timetables."},"tags":["mobilité"],"since":"2026-12-18"},{"id":"me-nuits","g":"me","label":{"fr":"La nuit","en":"Nights"},"desc":{"fr":"Je travaille mieux tard : khôlles, DS et projets finis à deux heures du matin. Le sommeil passe après l'échéance, même quand je sais que c'est un mauvais calcul.","en":"I work better late: exams and projects finished at two in the morning. Sleep comes after the deadline, even when I know it is a bad trade."},"tags":["sommeil"],"since":"2026-12-18"},{"id":"me-jeux","g":"me","label":{"fr":"Jeux","en":"Games"},"desc":{"fr":"Valorant, et le plaisir de comprendre une machine par l'interieur plutot que par la notice. Le clavier me sert autant a jouer qu'a bricoler un systeme jusqu'a ce qu'il tienne.","en":"Valorant, and the pleasure of understanding a machine from the inside rather than from the manual. I use a keyboard to play as much as to tinker with a system until it holds."},"tags":["Valorant","jeu"],"since":"2026-12-18"},{"id":"me-objets","g":"me","label":{"fr":"Mes machines","en":"My gear"},"desc":{"fr":"Un iPhone 17 Pro, une tablette HONOR MagicPad 4 pour les cours, une calculatrice NumWorks. J'ai commencé à débloquer la tablette et je me suis arrêtée au bootloader — pour l'instant.","en":"An iPhone 17 Pro, a HONOR MagicPad 4 tablet for classes, a NumWorks calculator. I started unlocking the tablet and stopped at the bootloader — for now."},"tags":["telephone","tablette","NumWorks"],"since":"2026-12-18"},{"id":"me-autonomie","g":"me","label":{"fr":"Autonomie","en":"Self-reliance"},"desc":{"fr":"Je préfère héberger mes services que dépendre de ceux des autres : VPN à moi, fichiers à moi, surveillance à moi. Quand quelque chose tombe, c'est moi qui le répare, et ça me va.","en":"I would rather host my own services than depend on someone else's: my VPN, my files, my monitoring. When something breaks, I fix it, and I am fine with that."},"tags":["auto-hébergement"],"since":"2026-12-18"},{"id":"me-vie-privee","g":"me","label":{"fr":"Vie privée","en":"Privacy"},"desc":{"fr":"Le moins de traces possible : anti-veille qui coupe micro et caméra, un serveur à moi, pas de cloud par défaut. La confidentialité n'est pas un réglage, c'est une habitude.","en":"As few traces as possible: an idle killer that cuts mic and camera, a server of my own, no cloud by default. Privacy is not a setting, it is a habit."},"tags":["anti-veille"],"since":"2026-12-18"},{"id":"me-apprendre","g":"me","label":{"fr":"Apprendre en continu","en":"Always learning"},"desc":{"fr":"Un outil ne reste que s'il me sert encore demain : je veux des systèmes qui retiennent, pas des réponses jetables. C'est exactement pour ça que ce cerveau existe.","en":"A tool only stays if it still helps me tomorrow: I want systems that remember, not disposable answers. That is exactly why this brain exists."},"tags":["mémoire"],"since":"2026-12-18"},{"id":"me-exigence","g":"me","label":{"fr":"Exigence","en":"Standards"},"desc":{"fr":"Je vois un espacement de travers à dix mètres. Un rendu « à peu près » me dérange plus qu'un travail en retard : je préfère corriger dix fois que livrer bancal.","en":"I spot an uneven spacing from ten metres away. An approximate result bothers me more than a late one: I would rather fix it ten times than ship it crooked."},"tags":["détail"],"since":"2026-12-18"},{"id":"me-directe","g":"me","label":{"fr":"Direct","en":"Straight talk"},"desc":{"fr":"Réponses courtes, pas de détour, pas de question inutile. Je dis quand c'est raté, et j'attends la même chose en retour.","en":"Short answers, no detours, no pointless questions. I say when something is bad, and I expect the same in return."},"tags":["franc-parler"],"since":"2026-12-18"},{"id":"iphone","g":"systems","label":{"fr":"IPSW iPhone","en":"IPSW iPhone"},"desc":{"fr":"Restauration et diagnostic iOS a la main : IPSW, idevicerestore compile depuis les sources, aucun outil ferme.","en":"Hands-on iOS restore and diagnostics: IPSWs, idevicerestore built from source, no closed tool."},"tags":["mobile","reverse"],"since":"2026-12-18"}],"links":[["sasha","ciel"],["sasha","ats"],["sasha","alt2027"],["sasha","contact"],["sasha","curiosity"],["sasha","scrum"],["ciel","ctris"],["ciel","spore"],["ats","alt2027"],["sasha","arch"],["sasha","nixos"],["arch","aur"],["arch","systemd"],["arch","hardening"],["nixos","hardening"],["sasha","tailscale"],["sasha","vpn"],["sasha","nextcloud"],["vpn","hardening"],["tailscale","homelab"],["nextcloud","homelab"],["sasha","c"],["sasha","cpp"],["sasha","qml"],["sasha","bash"],["sasha","git"],["git","ci"],["bash","systemd"],["ci","opencode-git"],["ci","opencode-desktop"],["aur","opencode-git"],["aur","opencode-desktop"],["qml","lyne-dots"],["cpp","spore"],["c","ctris"],["homelab","arch"],["homelab","vpn"],["site","homelab"],["site","git"],["opencode-git","git"],["opencode-desktop","git"],["lyne-dots","arch"],["opencode-desktop","arch"],["wsus","hardening"],["wsus","sasha"],["scrum","librairie"],["librairie","sasha"],["curiosity","aur"],["curiosity","vpn"],["curiosity","ci"],["sasha","opencode-rune-git"],["sasha","spore2d"],["me-origines","ats"],["me-langues","ciel"],["me-nuits","ats"],["me-jeux","c"],["me-objets","arch"],["me-autonomie","homelab"],["me-autonomie","vpn"],["me-autonomie","nextcloud"],["me-vie-privee","hardening"],["me-vie-privee","systemd"],["me-apprendre","curiosity"],["me-exigence","site"],["me-exigence","lyne-dots"],["me-directe","contact"],["sasha","me-origines"],["sasha","me-langues"],["sasha","me-permis"],["sasha","me-nuits"],["sasha","me-jeux"],["sasha","me-objets"],["sasha","me-autonomie"],["sasha","me-vie-privee"],["sasha","me-apprendre"],["sasha","me-exigence"],["sasha","me-directe"],["sasha","iphone"],["iphone","curiosity"]]};
+</script>
+<script>
+(() => {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, R = 0, cx = 0, cy = 0;
+  // zone libre entre le HUD du haut et celui du bas : les labels y restent
+  let labelBox = {top: 64, bot: 640};
+
+  const GROUPS = {
+    root:     {name:'moi',        en:'me',          c:'#ffffff', p:[-0.05, 0.02, 0.30]},
+    me:       {name:'la personne',en:'the person',  c:'#ffb454', p:[-0.62, 0.18, 0.05]},
+    projects: {name:'projets',    en:'projects',    c:'#4ade80', p:[ 0.50, 0.10, 0.18]},
+    systems:  {name:'systèmes',   en:'systems',     c:'#38bdf8', p:[ 0.12,-0.28, 0.38]},
+    network:  {name:'réseaux',    en:'networks',    c:'#a78bfa', p:[-0.30,-0.22, 0.30]},
+    dev:      {name:'code',       en:'code',        c:'#f472b6', p:[ 0.42,-0.10,-0.42]},
+    study:    {name:'études',     en:'studies',     c:'#22d3ee', p:[-0.40, 0.32,-0.38]},
+    soft:     {name:'savoir-être',en:'soft skills', c:'#e879f9', p:[ 0.02, 0.38,-0.18]},
+  };
+
+  // --- volume du cerveau : deux hemispheres + cervelet + tronc ---------------
+  const inBrain = (x,y,z) => {
+    const h1 = ((x-0.28)**2)/0.30 + (y*y)/0.40 + (z*z)/0.68;
+    const h2 = ((x+0.28)**2)/0.30 + (y*y)/0.40 + (z*z)/0.68;
+    const cb = (x*x)/0.16 + ((y+0.40)**2)/0.06 + ((z+0.42)**2)/0.10;
+    const st = (x*x)/0.030 + ((y+0.56)**2)/0.04 + (z*z)/0.030;
+    if (Math.abs(x) < 0.035) return false;           // sillon interhemispherique
+    return h1 < 1 || h2 < 1 || cb < 1 || st < 1;
+  };
+  const rnd = (a,b)=>a+Math.random()*(b-a);
+
+  // --- matiere : nuage de particules colore par region ----------------------
+  const dust = [];
+  const gk = Object.keys(GROUPS);
+  let guard = 0;
+  while (dust.length < 6000 && guard++ < 1200000) {
+    const x = rnd(-1.25,1.25), y = rnd(-1.05,0.95), z = rnd(-0.95,0.95);
+    if (!inBrain(x,y,z)) continue;
+    let best = gk[0], bd = 9;
+    for (const k of gk) {
+      const p = GROUPS[k].p;
+      const d = (x-p[0])**2 + (y-p[1])**2 + (z-p[2])**2;
+      if (d < bd) { bd = d; best = k; }
+    }
+    const near = Math.random() < 0.55;            // densite de bord
+    dust.push({x,y,z,g:best, s: near ? rnd(.7,1.9) : rnd(.5,1.1), a: near ? rnd(.35,.85) : rnd(.12,.35)});
+  }
+
+  // --- noeuds : regroupes autour du centre de leur groupe -------------------
+  const nodes = [];
+  const per = {};
+  for (const n of DATA.nodes) (per[n.g] ||= []).push(n);
+  const byId = {};
+  for (const k of gk) {
+    const p = GROUPS[k].p, list = per[k] || [];
+    list.forEach((n,i) => {
+      const t = i / Math.max(1,list.length-1);
+      const a = i * 2.399, r = 0.05 + Math.sqrt(t) * 0.22;
+      const o = {id:n.id,g:k,L:n.label,D:n.desc||{},label:n.label.fr,desc:(n.desc&&n.desc.fr)||'',tags:n.tags||[],x:p[0]+Math.cos(a)*r, y:p[1]+Math.sin(a)*r*0.8, z:p[2]+Math.sin(a*1.7)*r*0.9};
+      o.prio = n.id === 'sasha' ? 0 : (i === 0 ? 1 : (k === 'me' ? 2 : 3));
+      nodes.push(o); byId[n.id] = o;
+    });
+  }
+  const links = DATA.links.filter(([a,b]) => byId[a] && byId[b]);
+
+  // --- un atome central par couleur : le hub du groupe ----------------------
+  const hubFor = {};
+  for (const k of gk) {
+    if (k === 'root') continue;
+    const p = GROUPS[k].p;
+    const hub = { id:'hub:'+k, g:k, hub:true, L:{fr:GROUPS[k].name, en:GROUPS[k].en},
+      D:{fr:'Le centre de la couleur ' + GROUPS[k].name + ' : tous ses atomes dans une molecule.',
+         en:'The centre of the ' + GROUPS[k].en + ' colour: all of its atoms in one molecule.'},
+      label:GROUPS[k].name, desc:'', tags:[], x:p[0]*1.04, y:p[1]*1.04, z:p[2]*1.04, prio:0 };
+    nodes.push(hub); byId[hub.id] = hub; hubFor[k] = hub;
+  }
+  const ideas = nodes.filter(n => !n.hub);
+
+  // --- langue (FR/EN) et recherche ------------------------------------------
+  // ?lang=en (lien depuis la version anglaise du portfolio) puis memoire locale
+  const qLang = new URLSearchParams(location.search).get('lang');
+  let LANG = qLang === 'en' || qLang === 'fr' ? qLang
+    : (localStorage.getItem('brain-lang') || 'en');
+  let SQ = '';
+  const norm = (s) => String(s).toLowerCase();
+  const match = (n) => !SQ || norm(n.label + ' ' + n.desc + ' ' + n.tags.join(' ')).includes(SQ);
+  const I18N = {
+    fr: {score:'complétude', build:'mémoire en construction', hint:'clique un neurone, l\'atome central d\'une couleur, ou choisis une idée · Échap pour revenir',
+         ph:'chercher une idée…', btn:'EN', push:'dernière pousse', pick:'idées', pickTitle:'choisis une idée',
+         molHint:'voir les atomes de cette couleur', molTag:(n)=>' · ' + n + ' atomes',
+         counts:(n,l,d)=>'<b>'+n+'</b> neurones · <b>'+l+'</b> liens · '+I18N.fr.push+' <b>'+d+'</b>'},
+    en: {score:'completeness', build:'memory under construction', hint:'click a neuron, the central atom of a colour, or pick an idea · Esc to go back',
+         ph:'search an idea…', btn:'FR', push:'last push', pick:'ideas', pickTitle:'pick an idea',
+         molHint:'see the atoms of this colour', molTag:(n)=>' · ' + n + ' atoms',
+         counts:(n,l,d)=>'<b>'+n+'</b> neurons · <b>'+l+'</b> links · '+I18N.en.push+' <b>'+d+'</b>'}
+  };
+  const paint = () => {
+    for (const n of nodes) {
+      n.label = n.L[LANG] || n.L.fr;
+      n.desc = (n.D && (n.D[LANG] || n.D.fr)) || '';
+    }
+    const t = I18N[LANG];
+    document.getElementById('lbl-score').textContent = t.score;
+    document.getElementById('upd').textContent = t.push + ' ' + DATA.updated;
+    document.getElementById('counts').innerHTML = t.counts(ideas.length, links.length, DATA.updated);
+    document.getElementById('hint').textContent = t.hint;
+    document.getElementById('build').textContent = t.build;
+    document.getElementById('q').placeholder = t.ph;
+    document.getElementById('lang').textContent = t.btn;
+    document.getElementById('legend').innerHTML = gk.map(k=>'<span data-g="'+k+'"'+(k==='root'?'':' role="button" tabindex="0"')+'><i style="background:'+GROUPS[k].c+'"></i>'+(GROUPS[k][LANG==='en'?'en':'name'])+'</span>').join('');
+    document.documentElement.lang = LANG;
+    document.getElementById('pickbtn').textContent = t.pick;
+    document.getElementById('ptitle').textContent = t.pickTitle;
+    buildPicker();
+  };
+
+  // --- choisir une idee : une liste simple, un appui = l'atome ---------------
+  const picker = document.getElementById('picker');
+  const pickBtn = document.getElementById('pickbtn');
+  const pList = document.getElementById('plist');
+  const buildPicker = () => {
+    pList.innerHTML = gk.filter(k => k !== 'root').map(k =>
+      '<div class="pgrp"><div class="t" data-mol="' + k + '" role="button" tabindex="0" title="' +
+      I18N[LANG].molHint + '"><i style="background:' + GROUPS[k].c + '"></i>' +
+      GROUPS[k][LANG === 'en' ? 'en' : 'name'] +
+      '<span class="cnt">' + ideas.filter(n => n.g === k).length + '</span></div><div class="pchips">' +
+      ideas.filter(n => n.g === k).map(n =>
+        '<button type="button" data-id="' + n.id + '">' + n.label + '</button>').join('') +
+      '</div></div>').join('');
+  };
+  const filterPicker = () => {
+    for (const g of pList.querySelectorAll('.pgrp')) {
+      let any = false;
+      for (const b of g.querySelectorAll('button')) {
+        const ok = !SQ || match(byId[b.dataset.id]);
+        b.hidden = !ok;
+        if (ok) any = true;
+      }
+      g.hidden = !any;
+    }
+  };
+  const showPicker = (on) => {
+    picker.classList.toggle('on', on);
+    pickBtn.classList.toggle('on', on);
+    pickBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) filterPicker();
+  };
+  pickBtn.setAttribute('aria-expanded', 'false');
+  // la legende aussi ouvre la molecule d'une couleur
+  document.getElementById('legend').addEventListener('click', (e) => {
+    const s = e.target.closest('[data-g]');
+    if (s && s.dataset.g !== 'root') openMol(s.dataset.g);
+  });
+  pickBtn.onclick = () => showPicker(!picker.classList.contains('on'));
+  document.getElementById('pclose').onclick = () => showPicker(false);
+  pList.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-mol]');
+    if (t) { showPicker(false); openMol(t.dataset.mol); return; }
+    const b = e.target.closest('button[data-id]');
+    if (!b || b.hidden) return;
+    const n = byId[b.dataset.id];
+    if (n) { showPicker(false); open(n); }
+  });
+
+  // --- projection -----------------------------------------------------------
+  const F = 2.6;
+  const project = (x,y,z) => {
+    const s = F / (F + z);
+    const zm = zoom * (1 + dive * 2.2);
+    return {x: cx + x*R*s*zm, y: cy - y*R*s*zm, s, z};
+  };
+
+  // rotation : automatique (rate reglable) + geste au doigt/souris, avec inertie
+  let ang = -0.6, vel = 0, rate = 1, tilt = 0.46, zoom = 1;
+  let dragging = false, lastX = 0, lastY = 0, moved = 0;
+  // plongee dans une idee : 0 = cerveau, 1 = atome
+  let dive = 0, diveT = 0, selNode = null, molGroup = null, atomClock = 0, tClock = 0;
+  const rot = (p) => {
+    const c = Math.cos(ang), s = Math.sin(ang);
+    const x = p.x*c - p.z*s, z = p.x*s + p.z*c;
+    // vue 3/4 par le dessus
+    const P = tilt, cp = Math.cos(P), sp = Math.sin(P);
+    return {x, y: p.y*cp - z*sp, z: p.y*sp + z*cp};
+  };
+
+  // --- dimensions -----------------------------------------------------------
+  const resize = () => {
+    W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    // le cerveau se cale dans l'espace libre : entre le HUD du haut et celui du bas
+    const avail = Math.max(220, labelBox.bot - labelBox.top);
+    R = Math.min(W*0.46, avail*0.50, H*0.42);
+    cx = W/2; cy = labelBox.top + avail/2;
+  };
+  const measureHud = () => {
+    const top = document.querySelector('.top'), bot = document.querySelector('.bottom');
+    if (!top || !bot) return;
+    labelBox = {
+      top: Math.round(top.getBoundingClientRect().bottom) + 8,
+      bot: Math.round(bot.getBoundingClientRect().top) - 14,
+    };
+  };
+  const relayout = () => { measureHud(); resize(); };
+  relayout(); addEventListener('resize', relayout);
+  addEventListener('orientationchange', () => setTimeout(relayout, 120));
+
+  // --- HUD ------------------------------------------------------------------
+  const pct = Math.round(100 * nodes.filter(n=>n.L.fr.length>0 && n.D.fr && n.D.fr.length>60).length / nodes.length);
+  document.getElementById('pct').textContent = pct + ' %';
+  document.getElementById('prog').style.width = pct + '%';
+  paint();
+  document.getElementById('lang').onclick = () => {
+    LANG = LANG === 'fr' ? 'en' : 'fr';
+    localStorage.setItem('brain-lang', LANG);
+    paint();
+    const h = decodeURIComponent(location.hash.slice(1));
+    const n = nodes.find(x=>x.id===h); if (n) open(n);
+  };
+  document.getElementById('q').addEventListener('input', (e) => {
+    SQ = norm(e.target.value.trim());
+    if (SQ) showPicker(true); else filterPicker();
+  });
+  // --- vitesse de rotation (tactile) ---------------------------------------
+  const spd = document.getElementById('spd');
+  const spdv = document.getElementById('spdv');
+  const slowBtn = document.getElementById('slow');
+  let slow = false, lastRate = 1;
+  const setSpin = (v) => {
+    rate = Math.max(0, Math.min(2, v));
+    spdv.textContent = rate === 0 ? 'arrêt' : Math.round(rate * 100) + ' %';
+    spd.value = String(Math.round(rate * 100));
+    localStorage.setItem('brain-spin', String(rate));
+  };
+  spd.addEventListener('input', () => {
+    slow = false; slowBtn.classList.remove('on');
+    setSpin(spd.value / 100);
+  });
+  slowBtn.onclick = () => {
+    slow = !slow;
+    slowBtn.classList.toggle('on', slow);
+    if (slow) { lastRate = rate || 1; setSpin(0.25) } else setSpin(lastRate);
+    localStorage.setItem('brain-slow', slow ? '1' : '0');
+  };
+  {
+    const sv = parseFloat(localStorage.getItem('brain-spin'));
+    if (!isNaN(sv)) setSpin(sv);
+    if (localStorage.getItem('brain-slow') === '1') { slow = true; slowBtn.classList.add('on'); setSpin(0.25) }
+  }
+  // --- zoom : molette, pincement a deux doigts, boutons --------------------
+  const zv = document.getElementById('zv');
+  const setZoom = (v, save = true) => {
+    zoom = Math.max(0.55, Math.min(2.8, v));
+    zv.textContent = Math.round(zoom * 100) + ' %';
+    if (save) localStorage.setItem('brain-zoom', String(zoom));
+  };
+  document.getElementById('zin').onclick = () => setZoom(zoom * 1.25);
+  document.getElementById('zout').onclick = () => setZoom(zoom / 1.25);
+  zv.onclick = () => setZoom(1);
+  {
+    const z0 = parseFloat(localStorage.getItem('brain-zoom'));
+    setZoom(isNaN(z0) ? 1 : z0, false);
+  }
+  cv.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setZoom(zoom * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.06 : 0.0016)));
+  }, { passive: false });
+  const ptrs = new Map();
+  let pinching = false, d0 = 1, zoom0 = 1;
+  const spread = () => {
+    const [a, b] = [...ptrs.values()];
+    return Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+  };
+  const beginPinch = () => {
+    pinching = true; dragging = false; vel = 0; moved = 999;
+    d0 = spread(); zoom0 = zoom;
+  };
+  const movePinch = () => {
+    if (ptrs.size >= 2) setZoom(zoom0 * spread() / d0, false);
+  };
+  document.getElementById('q').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const n = nodes.find(x => match(x) && x.id !== 'sasha' && x.id !== 'contact') || nodes.find(match);
+    if (n) open(n);
+  });
+
+  // --- aspect realiste : dendrites, corps cellulaire ombre, grain, vignette --
+  const shade = (hex, f) => {
+    const v = hex.replace('#','');
+    const n = v.length === 3 ? v.split('').map(c=>c+c).join('') : v;
+    const r = Math.round(parseInt(n.slice(0,2),16)*f), g = Math.round(parseInt(n.slice(2,4),16)*f), b = Math.round(parseInt(n.slice(4,6),16)*f);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  };
+  const mix = (hex, k) => {
+    const v = hex.replace('#',''); const n = v.length === 3 ? v.split('').map(c=>c+c).join('') : v;
+    const r = parseInt(n.slice(0,2),16), g = parseInt(n.slice(2,4),16), b = parseInt(n.slice(4,6),16);
+    return 'rgb(' + Math.round(r+(255-r)*k) + ',' + Math.round(g+(255-g)*k) + ',' + Math.round(b+(255-b)*k) + ')';
+  };
+  const seedOf = (s) => { let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0; };
+  const armsOf = (n) => {
+    if (n._arms) return n._arms;
+    let h = seedOf(n.id);
+    const r = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+    const out = [], k = 5 + Math.floor(r()*3);
+    for (let i = 0; i < k; i++) out.push({a: (i/k)*Math.PI*2 + (r()-0.5)*0.7, l: 1.7 + r()*2.1,
+      b: (r()-0.5)*1.1, w: 0.45 + r()*0.75, p: r()*Math.PI*2});
+    if (!n.ph) n.ph = r()*Math.PI*2;
+    return (n._arms = out);
+  };
+  const drawArms = (n, x, y, rr, col, t) => {
+    ctx.lineCap = 'round';
+    for (const a of armsOf(n)) {
+      const sw = Math.sin(t*0.55 + a.p) * 0.08;
+      const an = a.a + sw;
+      const ex = x + Math.cos(an)*rr*a.l, ey = y + Math.sin(an)*rr*a.l;
+      const mx = x + Math.cos(an + a.b)*rr*a.l*0.52, my = y + Math.sin(an + a.b)*rr*a.l*0.52;
+      const w = Math.max(0.45, rr*0.26*a.w);
+      // deux troncons plutot qu'un degrade : meme fondu, deux fois moins cher
+      ctx.strokeStyle = col + '8c'; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(
+        x + (mx - x)*0.5, y + (my - y)*0.5,
+        x + (mx - x)*0.62, y + (my - y)*0.62); ctx.stroke();
+      ctx.strokeStyle = col + '33'; ctx.lineWidth = w*0.7;
+      const bx = x + (mx - x)*0.62, by = y + (my - y)*0.62;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+      // ramification : deux petits rameaux partent de la fourche
+      ctx.strokeStyle = col + '26'; ctx.lineWidth = w*0.45;
+      for (const sgn of [-1, 1]) {
+        const an2 = an + sgn*0.55, l2 = rr*a.l*0.45;
+        ctx.beginPath(); ctx.moveTo(bx, by);
+        ctx.quadraticCurveTo(bx + Math.cos(an2 - sgn*0.25)*l2*0.6, by + Math.sin(an2 - sgn*0.25)*l2*0.6,
+          bx + Math.cos(an2)*l2, by + Math.sin(an2)*l2);
+        ctx.stroke();
+      }
+    }
+  };
+  // cellule realiste : silhouette organique, membrane, cytoplasme granuleux,
+  // chromatine et nucleole, pre-rendue par couleur et par nettete (profondeur)
+  const cellCache = {};
+  const hashRnd = (seed) => { let h = seedOf(seed);
+    return () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }; };
+  // silo : cercle organique. on donne le centre (cx, cy) ET le rayon, sinon un
+  // noyau place ailleurs que sur la diagonale partait avec un rayon enorme.
+  const blobPts = (cx, cy, R, seed, amp) => {
+    const rnd = hashRnd(seed), ph = [rnd()*6.283, rnd()*6.283, rnd()*6.283], out = [];
+    for (let i = 0; i < 96; i++) {
+      const a = i / 96 * 6.283;
+      const k = 1 + amp*(0.55*Math.sin(3*a + ph[0]) + 0.32*Math.sin(7*a + ph[1]) + 0.18*Math.sin(11*a + ph[2]));
+      out.push([cx + Math.cos(a)*R*k, cy + Math.sin(a)*R*k]);
+    }
+    return out;
+  };
+  const traceBlob = (g, pts) => {
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath();
+  };
+  const cellSprite = (col, focus = 1) => {
+    const key = col + '|' + focus;
+    if (cellCache[key]) return cellCache[key];
+    const S = 160, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'), C = S/2, R = S*0.36;
+    const rnd = hashRnd(col + 'c');
+    const body = blobPts(C, C, R, col + 'm', 0.10);
+    // ombre portee : la cellule est posee dans le tissu, pas collee dessus
+    g.save(); g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = R*0.6;
+    traceBlob(g, body); g.fillStyle = '#000'; g.fill(); g.restore();
+    // membrane : sphere eclairee en haut a gauche, coeur moins crame
+    traceBlob(g, body);
+    const mg = g.createRadialGradient(C - R*0.42, C - R*0.46, R*0.05, C, C, R*1.05);
+    mg.addColorStop(0, mix(col, .42));
+    mg.addColorStop(0.42, col);
+    mg.addColorStop(0.82, shade(col, 0.54));
+    mg.addColorStop(1, shade(col, 0.24));
+    g.fillStyle = mg; g.fill();
+    // cytoplasme : vacuoles, organites, grain fin, filaments
+    g.save(); traceBlob(g, body); g.clip();
+    for (let i = 0; i < 80; i++) {
+      const a = rnd()*6.283, rr = Math.sqrt(rnd())*R*0.95;
+      const x = C + Math.cos(a)*rr, y = C + Math.sin(a)*rr, vr = R*(0.05 + rnd()*0.18);
+      const up = rnd() < 0.5;
+      const vg = g.createRadialGradient(x, y, 0, x, y, vr);
+      vg.addColorStop(0, up ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.20)');
+      vg.addColorStop(1, up ? 'rgba(255,255,255,0)' : 'rgba(0,0,0,0)');
+      g.fillStyle = vg; g.beginPath(); g.arc(x, y, vr, 0, 7); g.fill();
+    }
+    for (let i = 0; i < 260; i++) {
+      const a = rnd()*6.283, rr = Math.sqrt(rnd())*R*0.97;
+      g.globalAlpha = 0.05 + rnd()*0.16;
+      g.fillStyle = rnd() < 0.42 ? '#ffffff' : shade(col, 0.32);
+      g.beginPath(); g.arc(C + Math.cos(a)*rr, C + Math.sin(a)*rr, 0.5 + rnd()*1.5, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 0.9;
+    for (let i = 0; i < 5; i++) {
+      g.beginPath(); g.moveTo(C - R, C + (rnd()-0.5)*R*1.4);
+      g.bezierCurveTo(C - R*0.3, C + (rnd()-0.5)*R*1.7, C + R*0.3, C + (rnd()-0.5)*R*1.7,
+        C + R, C + (rnd()-0.5)*R*1.4);
+      g.stroke();
+    }
+    g.restore();
+    // noyau : silhouette souple, chromatine, nucleole
+    const nx = C - R*0.11, ny = C + R*0.09, nr = R*0.42;
+    const nuc = blobPts(nx, ny, nr, col + 'n', 0.13);
+    traceBlob(g, nuc);
+    const ng = g.createRadialGradient(nx - nr*0.34, ny - nr*0.36, nr*0.06, nx, ny, nr*1.05);
+    ng.addColorStop(0, shade(col, 0.88));
+    ng.addColorStop(0.55, shade(col, 0.48));
+    ng.addColorStop(1, shade(col, 0.26));
+    g.fillStyle = ng; g.fill();
+    g.save(); traceBlob(g, nuc); g.clip();
+    for (let i = 0; i < 90; i++) {
+      const a = rnd()*6.283, rr = Math.sqrt(rnd())*nr*0.92;
+      g.globalAlpha = 0.05 + rnd()*0.20;
+      g.fillStyle = rnd() < 0.5 ? '#ffffff' : shade(col, 0.18);
+      g.beginPath(); g.arc(nx + Math.cos(a)*rr, ny + Math.sin(a)*rr, 0.5 + rnd()*1.4, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1; g.restore();
+    g.fillStyle = shade(col, 0.14);
+    traceBlob(g, blobPts(nx + nr*0.20, ny + nr*0.14, nr*0.40, col + 'o', 0.10)); g.fill();
+    // membrane : lisere clair dessus, contour sombre dessous
+    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1.4;
+    g.beginPath(); g.arc(C, C, R*0.93, Math.PI*1.02, Math.PI*1.60); g.stroke();
+    traceBlob(g, body);
+    g.strokeStyle = 'rgba(2,4,8,.60)'; g.lineWidth = 1.5; g.stroke();
+    if (focus < 1) {
+      // flou optique : les cellules du fond ne sont pas au point
+      const b = document.createElement('canvas'); b.width = b.height = S;
+      const bg = b.getContext('2d');
+      if (typeof bg.filter === 'string') bg.filter = 'blur(' + (3.4 * (1 - focus)).toFixed(2) + 'px)';
+      bg.drawImage(c, 0, 0);
+      return (cellCache[key] = b);
+    }
+    return (cellCache[key] = c);
+  };
+  // peau d'une sphere : marbrures, grain, veines, lisere eclaire en haut a
+  // gauche et bord sombre en bas a droite. Le sprite est pre-rendu par taille
+  // (0.5 px) : un clip + dessin par sphere et par frame coutait 8 a 12 fps, et
+  // une texture unique étirée ne se lisait pas sur les petites spheres.
+  const skinCache = {};
+  const skinSprite = (r) => {
+    const key = Math.max(4, Math.round(r * 2));
+    if (skinCache[key]) return skinCache[key];
+    // key est en demi-pixels : le rayon du sprite vaut key/2 (sinon les liseres
+    // flottaient a deux fois le rayon de la sphere)
+    const R = key / 2, S = key + 6, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'), C = S / 2;
+    const sd = hashRnd('skin' + key);
+    g.beginPath(); g.arc(C, C, R * 0.985, 0, 7); g.clip();
+    // marbrures larges : ce qui reste lisible quand la sphere est petite
+    for (let i = 0; i < 14; i++) {
+      const a = sd()*6.283, rr = Math.sqrt(sd())*R*0.90, br = R*(0.10 + sd()*0.22);
+      const mx = C + Math.cos(a)*rr, my = C + Math.sin(a)*rr, up = sd() < 0.5;
+      const mg = g.createRadialGradient(mx, my, 0, mx, my, br);
+      mg.addColorStop(0, up ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.15)');
+      mg.addColorStop(1, up ? 'rgba(255,255,255,0)' : 'rgba(0,0,0,0)');
+      g.fillStyle = mg; g.beginPath(); g.arc(mx, my, br, 0, 7); g.fill();
+    }
+    // grain fin, taille proportionnelle au rayon
+    const gn = Math.min(140, Math.max(26, Math.round(R * 3)));
+    for (let i = 0; i < gn; i++) {
+      const a = sd()*6.283, rr = Math.sqrt(sd())*R*0.96;
+      g.globalAlpha = 0.10 + sd()*0.26;
+      g.fillStyle = sd() < 0.55 ? '#ffffff' : '#000000';
+      g.beginPath();
+      g.arc(C + Math.cos(a)*rr, C + Math.sin(a)*rr, Math.max(0.5, R*(0.012 + sd()*0.030)), 0, 7);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(0,0,0,.15)'; g.lineWidth = Math.max(0.6, R * 0.05);
+    for (let i = 0; i < 2; i++) {
+      const a0 = sd() * 6.283, a1 = a0 + 0.9 + sd() * 1.5;
+      g.beginPath(); g.arc(C, C, R * (0.45 + sd() * 0.45), a0, a1); g.stroke();
+    }
+    g.globalAlpha = 0.45; g.lineWidth = Math.max(0.7, R * 0.05);
+    g.strokeStyle = 'rgba(255,255,255,.70)';
+    g.beginPath(); g.arc(C, C, R * 0.93, Math.PI * 1.02, Math.PI * 1.62); g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.55)';
+    g.beginPath(); g.arc(C, C, R * 0.93, Math.PI * 0.06, Math.PI * 0.60); g.stroke();
+    return (skinCache[key] = c);
+  };
+  const ballSkin = (px, py, r, amt) => {
+    if (r < 2.2) return;
+    const ga = ctx.globalAlpha, sp = skinSprite(r);
+    ctx.globalAlpha = ga * amt;
+    ctx.drawImage(sp, px - sp.width / 2, py - sp.height / 2);
+    ctx.globalAlpha = ga;
+  };
+  const drawGlint = (x, y, r) => {
+    const hx = x - r*0.40, hy = y - r*0.44;
+    const hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, Math.max(1, r*0.55));
+    hg.addColorStop(0, 'rgba(255,255,255,.60)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, Math.max(1, r*0.55), 0, 7); ctx.fill();
+  };
+  // --- tissu : fond photographique (fibres, cellules hors foyer, poussiere) --
+  let tissueKey = '', tissueCv = null;
+  const buildTissue = () => {
+    if (!W || !H) return;
+    const key = W + 'x' + H + '@' + dpr;
+    if (key === tissueKey) return;
+    tissueKey = key;
+    const d = Math.min(2, dpr || 1);
+    const c = document.createElement('canvas'); c.width = Math.round(W*d); c.height = Math.round(H*d);
+    const g = c.getContext('2d'); g.scale(d, d);
+    const rnd = Math.random;
+    const bg = g.createRadialGradient(cx, cy*0.92, Math.min(W,H)*0.10, W/2, H/2, Math.max(W,H)*0.78);
+    bg.addColorStop(0, '#0a1422'); bg.addColorStop(0.5, '#050a12'); bg.addColorStop(1, '#02040a');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // collagene : fibres courbes a peine visibles
+    for (let i = 0; i < 190; i++) {
+      const x = rnd()*W, y = rnd()*H, L = 50 + rnd()*Math.min(W,H)*0.55;
+      const a = rnd()*6.283, bend = (rnd()-0.5)*L*0.8;
+      g.strokeStyle = 'rgba(' + (108+Math.floor(rnd()*44)) + ',' + (138+Math.floor(rnd()*44)) + ',' +
+        (168+Math.floor(rnd()*44)) + ',' + (0.007+rnd()*0.026).toFixed(3) + ')';
+      g.lineWidth = 0.5 + rnd()*2.8;
+      g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + Math.cos(a)*L*0.5 + Math.cos(a+1.57)*bend,
+        y + Math.sin(a)*L*0.5 + Math.sin(a+1.57)*bend,
+        x + Math.cos(a)*L, y + Math.sin(a)*L);
+      g.stroke();
+    }
+    // cellules hors foyer : taches diffuses de la couleur des groupes
+    const cols = gk.slice(1).map(k => GROUPS[k].c);
+    for (let i = 0; i < 22; i++) {
+      const col = cols[Math.floor(rnd()*cols.length)];
+      const x = rnd()*W, y = rnd()*H*0.92, r = 60 + rnd()*Math.min(W,H)*0.30;
+      const gp = g.createRadialGradient(x, y, 0, x, y, r);
+      gp.addColorStop(0, col + '0d'); gp.addColorStop(0.55, col + '05'); gp.addColorStop(1, col + '00');
+      g.fillStyle = gp; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    // poussiere optique : points nets et taches floues
+    for (let i = 0; i < 800; i++) {
+      const x = rnd()*W, y = rnd()*H, r = rnd() < 0.85 ? 0.5+rnd()*0.9 : 1.6+rnd()*5;
+      g.fillStyle = 'rgba(184,208,230,' + (rnd() < 0.5 ? 0.05+rnd()*0.07 : 0.02+rnd()*0.035).toFixed(3) + ')';
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    tissueCv = c;
+  };
+  // film : vignettage et grain pre-calcules une fois, puis 2 blits par frame
+  // (un motif rempli plein ecran coutait 19 fps en rendu logiciel)
+  let filmKey = '', filmVig = null, filmNoise = [], filmN = 0, filmOn = true;
+  const buildFilm = () => {
+    const key = W + 'x' + H;
+    if (key === filmKey || !W || !H) return;
+    filmKey = key;
+    filmVig = document.createElement('canvas'); filmVig.width = W; filmVig.height = H;
+    const g2 = filmVig.getContext('2d');
+    const vg = g2.createRadialGradient(cx, cy, Math.min(W,H)*0.30, cx, cy, Math.max(W,H)*0.80);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.72, 'rgba(0,0,0,.22)');
+    vg.addColorStop(1, 'rgba(0,0,0,.55)');
+    g2.fillStyle = vg; g2.fillRect(0, 0, W, H);
+    filmNoise = [];
+    for (let f = 0; f < 3; f++) {
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const gg = c.getContext('2d'), im = gg.createImageData(W, H);
+      for (let i = 0; i < im.data.length; i += 4) {
+        const v = 70 + Math.random()*115;
+        im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255;
+      }
+      gg.putImageData(im, 0, 0);
+      filmNoise.push(c);
+    }
+  };
+
+  // --- dessin ---------------------------------------------------------------
+  let hits = [];
+  // point de controle d'un axone courbe (deterministe par index de lien)
+  const bowOf = (i) => 0.10 * Math.sin(i*12.9898) + 0.07 * Math.sin(i*4.1);
+  const curve = (i, A, B) => {
+    const dx = B.x - A.x, dy = B.y - A.y, k = bowOf(i);
+    return { x: (A.x + B.x)/2 - dy*k, y: (A.y + B.y)/2 + dx*k };
+  };
+  // synapses animees : un index de lien + une position 0..1 sur l'axone
+  const synapses = links.map((l, i) => ({ i, a: l[0], p: Math.random(), sp: 0.10 + Math.random()*0.16 }))
+    .filter((_, i) => i % 5 === 0);
+  const draw = (dt) => {
+    tClock += dt;
+    ctx.globalCompositeOperation = 'source-over';
+    buildTissue();
+    if (tissueCv) ctx.drawImage(tissueCv, 0, 0, W, H);
+    else { ctx.fillStyle = '#03060b'; ctx.fillRect(0,0,W,H); }
+    ctx.globalCompositeOperation = 'lighter';
+
+    // liens : axones, deux passes (halo large + fil net), alpha selon la profondeur
+    const P2 = links.map(([a,b]) => [project(...Object.values(rot(byId[a]))), project(...Object.values(rot(byId[b])))]);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < P2.length; i++) {
+      const [A,B] = P2[i];
+      const dep = Math.min(1, Math.max(0, (0.55 - (A.z + B.z)*0.5) * 0.9 + 0.5));
+      const al = Math.max(0.015, 0.26 * dep * (0.35 + A.s*0.6));
+      // axone legerement courbe : deux fibres ne se superposent jamais
+      const c = curve(i, A, B);
+      ctx.strokeStyle = 'rgba(130,178,230,' + al.toFixed(3) + ')';
+      ctx.lineWidth = 0.55 + dep*0.75;
+      ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.quadraticCurveTo(c.x, c.y, B.x, B.y); ctx.stroke();
+      if (dep > 0.62) {
+        ctx.strokeStyle = 'rgba(200,230,255,' + (al*0.55).toFixed(3) + ')';
+        ctx.lineWidth = 0.4; ctx.stroke();
+      }
+    }
+    // influx nerveux : quelques points qui remontent l'axone
+    for (const s of synapses) {
+      s.p += dt * s.sp; if (s.p > 1) s.p -= 1;
+      const [A,B] = P2[s.i]; if (!A || !B) continue;
+      const t = s.p, e = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+      const c = curve(s.i, A, B), u = 1 - e;
+      const x = u*u*A.x + 2*u*e*c.x + e*e*B.x, y = u*u*A.y + 2*u*e*c.y + e*e*B.y;
+      const fade = Math.sin(Math.PI * t);
+      const col = GROUPS[byId[s.a].g].c;
+      const gl = ctx.createRadialGradient(x, y, 0, x, y, 5.5);
+      gl.addColorStop(0, col + 'ee'); gl.addColorStop(0.5, col + '44'); gl.addColorStop(1, col + '00');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.85*fade;
+      ctx.beginPath(); ctx.arc(x, y, 1.15, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    // poussiere
+    for (const p of dust) {
+      const q = project(...Object.values(rot(p)));
+      if (q.x < -40 || q.x > W+40 || q.y < -40 || q.y > H+40) continue;
+      const far = q.z > 0.30;
+      ctx.fillStyle = mix(GROUPS[p.g].c, far ? 0.55 : 0.22);
+      if (far) {
+        ctx.globalAlpha = Math.min(1, p.a * q.s * 0.13);
+        ctx.beginPath(); ctx.arc(q.x, q.y, p.s * q.s * zoom * 2.4, 0, 7); ctx.fill();
+      } else {
+        ctx.globalAlpha = Math.min(1, p.a * q.s * 0.40);
+        const sz = p.s * q.s * zoom;
+        ctx.fillRect(q.x, q.y, sz, sz);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // noeuds
+    hits = [];
+    const list = nodes.map(n => ({n, q: project(...Object.values(rot(n)))})).sort((a,b)=> (a.n.hub?1:0)-(b.n.hub?1:0) || b.q.z-a.q.z);
+    const placed = [];
+    // empreintes des spheres : un label ne doit pas se poser dessus
+    const marks = list.map(({n,q}) => ({n, x:q.x, y:q.y, r: Math.max(8, (n.id==='sasha'?5.5:3.2) * q.s * zoom * 2.2)}));
+    // les noms de groupes sont poses en premier : les idees se rangent autour
+    const hubBox = new Map();
+    {
+      const hf = W < 520 ? 9.5 : 11;
+      ctx.font = '600 ' + hf + 'px ui-monospace,Menlo,monospace';
+      for (const {n,q} of list) {
+        if (!n.hub) continue;
+        const bw = ctx.measureText(n.label).width + 4;
+        const rr = 13 * q.s * zoom * Math.min(1, Math.max(0.55, W / 900));
+        const off = rr*2.6;
+        // plusieurs places possibles : le nom du groupe ne doit jamais manquer
+        const spots = [[q.x + off, q.y - rr*2.0], [q.x - off - bw, q.y - rr*2.0],
+          [q.x + off*0.6, q.y + rr*2.6], [q.x - off*0.6 - bw, q.y + rr*2.6],
+          [q.x - bw/2, q.y - rr*3.2], [q.x - bw/2, q.y + rr*3.4]];
+        // on note chaque place : la meilleure est celle qui gene le moins
+        // les boules voisines et les noms deja poses (plus de chevauchement)
+        let best = null;
+        for (const [sx, sy] of spots) {
+          const lx = Math.max(6, Math.min(W - 6 - bw, sx)), ly = sy;
+          if (ly < labelBox.top || ly > labelBox.bot) continue;
+          let gap = 999;
+          for (const b of placed) {
+            const dx = Math.max(0, Math.max(b.x - (lx + bw), lx - (b.x + b.w)));
+            const dy = Math.max(0, Math.abs(ly - b.y) - 9);
+            gap = Math.min(gap, Math.hypot(dx, dy));
+          }
+          for (const mk of marks) {
+            if (mk.n === n) continue;
+            const d = Math.hypot(mk.x - (lx + bw/2), mk.y - ly) - mk.r - 6;
+            gap = Math.min(gap, d);
+          }
+          gap = Math.min(gap, lx - 2, W - 2 - (lx + bw), ly - labelBox.top, labelBox.bot - ly);
+          if (!best || gap > best.gap) best = {lx, ly, gap};
+        }
+        if (best) {
+          hubBox.set(n.id, {x:best.lx, y:best.ly, f:hf});
+          placed.push({x:best.lx, y:best.ly, w:bw});
+        }
+      }
+    }
+    for (const {n,q} of list) {
+      const col = GROUPS[n.g].c;
+      const m = match(n);
+      if (n.hub) {
+        // atome central de la couleur : une grosse boule d'energie, meme rendu
+        // que les neurones mais nettement plus grosse. Un appui ouvre la molecule.
+        const rr = 13 * q.s * zoom * Math.min(1, Math.max(0.55, W / 900));
+        ctx.globalAlpha = m ? 1 : 0.55;
+        // fond sombre tres doux : detache la boule du bruit de neurones
+        ctx.globalCompositeOperation = 'source-over';
+        const bk = ctx.createRadialGradient(q.x,q.y,rr*0.9,q.x,q.y,rr*5.0);
+        bk.addColorStop(0, 'rgba(4,6,11,.62)'); bk.addColorStop(0.55, 'rgba(4,6,11,.30)'); bk.addColorStop(1, 'rgba(4,6,11,0)');
+        ctx.fillStyle = bk; ctx.beginPath(); ctx.arc(q.x,q.y,rr*5.0,0,7); ctx.fill();
+        ctx.globalCompositeOperation = 'lighter';
+        // halo + boule : meme recette que les neurones, plus large
+        const g = ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*5.5);
+        g.addColorStop(0, col+'77'); g.addColorStop(0.35, col+'2e'); g.addColorStop(1, col+'00');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x,q.y,rr*5.5,0,7); ctx.fill();
+        // noyau chaud pour que la boule reste lisible de loin
+        const hot = ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*1.15);
+        hot.addColorStop(0, mix(col, .28)); hot.addColorStop(0.55, col+'ee'); hot.addColorStop(1, col+'00');
+        ctx.fillStyle = hot; ctx.beginPath(); ctx.arc(q.x,q.y,rr*1.05,0,7); ctx.fill();
+        // volume : bord ombre + reflet en haut a gauche, comme une sphere eclairee
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = 'rgba(4,6,11,.30)'; ctx.lineWidth = Math.max(0.8, rr*0.10);
+        ctx.beginPath(); ctx.arc(q.x, q.y, rr*1.02, 0, 7); ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter';
+        drawGlint(q.x, q.y, rr*0.55);
+        ctx.globalAlpha = m ? 1 : 0.60;
+        const hb = hubBox.get(n.id);
+        if (hb) {
+          ctx.font = '600 ' + hb.f + 'px ui-monospace,Menlo,monospace';
+          // halo sombre : le nom reste lisible par-dessus le nuage
+          ctx.lineJoin = 'round'; ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(4,6,11,.88)';
+          ctx.strokeText(n.label, hb.x, hb.y);
+          ctx.fillStyle = col;
+          ctx.fillText(n.label, hb.x, hb.y);
+        }
+        ctx.globalAlpha = 1;
+        hits.push({n, hub:true, x:q.x, y:q.y, r: Math.max(22, rr*2.6)});
+        continue;
+      }
+      const base = m ? 1 : 0.10;
+      ctx.globalAlpha = base;
+      const rr = (n.id === 'sasha' ? 5.5 : 3.2) * q.s * zoom;
+      const br = rr * (0.94 + 0.06 * Math.sin(tClock * 1.05 + (n.ph || 0)));
+      // nettete selon la profondeur : le fond est hors du plan net
+      const dof = q.z > 0.10 ? Math.max(0.25, 1 - (q.z - 0.10) * 0.85) : 1;
+      // 1. halo lumineux, discret
+      const g = ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*4.2);
+      g.addColorStop(0, col+'8a'); g.addColorStop(0.38, col+'2a'); g.addColorStop(1, col+'00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x,q.y,rr*4.2,0,7); ctx.fill();
+      // 2. dendrites qui respirent doucement
+      ctx.globalAlpha = base * Math.min(1, 0.45 + q.s*0.55);
+      drawArms(n, q.x, q.y, br, col, tClock);
+      ctx.globalAlpha = base;
+      // 3. cellule : membrane + cytoplasme granuleux + noyau (sprite pre-rendu)
+      ctx.globalCompositeOperation = 'source-over';
+      const size = br * 2.7, sp = cellSprite(col, Math.max(0.25, Math.round(dof*4)/4));
+      if (size < 13) {
+        // petit a l'ecran : pas de rotation, on blitte direct
+        ctx.drawImage(sp, q.x - size/2, q.y - size/2, size, size);
+      } else {
+        ctx.save();
+        ctx.translate(q.x, q.y);
+        ctx.rotate(tClock * 0.12 + (n.ph || 0));
+        ctx.drawImage(sp, -size/2, -size/2, size, size);
+        ctx.restore();
+      }
+      ctx.globalCompositeOperation = 'lighter';
+      // 4. reflet de la membrane
+      drawGlint(q.x, q.y, br * 0.60);
+      // label : pose a droite, bascule a gauche pres du bord, jamais coupe
+      const txt = n.label.slice(0,24);
+      const lf = W < 520 ? 9.5 : 10;
+      ctx.font = lf + 'px ui-monospace,Menlo,monospace';
+      const tw = ctx.measureText(txt).width, bw = tw + 6, bh = 13;
+      const off = rr*3 + 6;
+      let lx = q.x + off, ly = q.y - rr*3 - 4;
+      if (lx + bw > W - 6) lx = q.x - off - bw;        // pas la place a droite
+      lx = Math.max(6, Math.min(W - 6 - bw, lx));
+      const maxLbl = W < 520 ? 3 : (W > 900 ? 9 : 5);
+      const fits = q.z < 0.45 && ly > labelBox.top && ly < labelBox.bot &&
+        // ni un autre label ni une sphere ne passe sous le texte
+        !placed.some(b => lx < b.x + b.w + 10 && lx + bw + 10 > b.x && Math.abs(ly - b.y) < 18) &&
+        !marks.some(o => lx < o.x + o.r && lx + bw > o.x - o.r && ly < o.y + o.r && ly + bh > o.y - o.r);
+      if (fits && m && placed.length < maxLbl) {
+        placed.push({x:lx, y:ly, w:bw});
+        if (Math.hypot(lx + 2 - q.x, ly + 3 - q.y) > 14) {
+          ctx.strokeStyle = col+'59'; ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(q.x+rr, q.y-rr); ctx.lineTo(lx+2, ly+3); ctx.stroke();
+        }
+        ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(4,6,11,.82)';
+        ctx.strokeText(txt, lx+2, ly);
+        ctx.fillStyle = col+'d9';
+        ctx.fillText(txt, lx+2, ly);
+      }
+      hits.push({n, x:q.x, y:q.y, r: Math.max(11, rr*3)});
+      ctx.globalAlpha = 1;
+    }
+
+    // voile + atome quand on plonge dans une idee
+    if (dive > 0.001) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(4,6,11,' + (0.965 * Math.min(1, dive * 1.35)).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      if (selNode) drawAtom(dt); else if (molGroup) drawMolecule(dt);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // finition photo : vignettage + grain, pour que l'image ait du relief
+    if (!filmOn) return;
+    buildFilm();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.drawImage(filmVig, 0, 0);
+    filmN = (filmN + 1) % filmNoise.length;
+    ctx.globalAlpha = 0.038;
+    ctx.drawImage(filmNoise[filmN], 0, 0);
+    ctx.globalAlpha = 1;
+  };
+
+  // --- atome : noyau (protons + neutrons) et electrons en orbite ------------
+  const NUCLEON = [
+    [-1.05, -0.38, 1], [-0.30, 0.66, 0], [0.46, -0.62, 1], [0.98, 0.30, 0],
+    [-0.12, -0.14, 1], [0.28, 0.84, 0], [-0.80, 0.34, 0], [0.66, 0.58, 1],
+    [1.02, -0.14, 0], [-0.52, -0.80, 0],
+  ];
+  const drawAtom = (dt) => {
+    const a = Math.max(0, Math.min(1, (dive - 0.28) / 0.72));
+    if (a <= 0.002) return;
+    atomClock += dt;
+    const t = atomClock;
+    const col = selNode ? GROUPS[selNode.g].c : '#4ade80';
+    const base = Math.min(W * 0.36, H * 0.32);
+    const rad = base * (0.30 + 0.70 * a);
+    const ax = cx, ay = cy - Math.min(24, H * 0.03);
+
+    // halo
+    const halo = ctx.createRadialGradient(ax, ay, 0, ax, ay, rad * 1.7);
+    halo.addColorStop(0, col + '33'); halo.addColorStop(0.45, col + '12'); halo.addColorStop(1, col + '00');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(ax, ay, rad * 1.7, 0, 7); ctx.fill();
+
+    // orbites + electrons
+    for (let k = 0; k < 3; k++) {
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(k * Math.PI / 3 + t * 0.10);
+      ctx.strokeStyle = col + '38'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(0, 0, rad * 0.96, rad * 0.32, 0, 0, 7); ctx.stroke();
+      for (let i = 0; i < 2; i++) {
+        const ph = t * (1.15 + i * 0.4) * (k % 2 ? -1 : 1) + i * Math.PI + k;
+        const ex = Math.cos(ph) * rad * 0.96, ey = Math.sin(ph) * rad * 0.32;
+        const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 10);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, col); g.addColorStop(1, col + '00');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, ey, 10, 0, 7); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, 1.9, 0, 7); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    nucleus(ax, ay, Math.max(6, rad * 0.105), col, t);
+  };
+
+  // --- noyau : spheres opaques pour distinguer protons et neutrons ----------
+  const nucleus = (ax, ay, nr, col, t) => {
+    ctx.globalCompositeOperation = 'source-over';
+    const shade = ctx.createRadialGradient(ax, ay, nr * 0.5, ax, ay, nr * 2.7);
+    shade.addColorStop(0, 'rgba(4,6,11,.85)'); shade.addColorStop(1, 'rgba(4,6,11,0)');
+    ctx.fillStyle = shade; ctx.beginPath(); ctx.arc(ax, ay, nr * 2.7, 0, 7); ctx.fill();
+    const dark = '#' + col.slice(1).match(/../g).map(h => Math.round(parseInt(h,16) * 0.40).toString(16).padStart(2,'0')).join('');
+    const ball = NUCLEON.map(([sx, sy, isP]) => ({sx, sy, isP, d: sx*sx + sy*sy})).sort((a, b) => a.d - b.d);
+    for (const {sx, sy, isP} of ball) {
+      const w = Math.sin(t * 1.7 + sx * 5 + sy * 3) * nr * 0.12;
+      const px = ax + sx * nr * 0.92 + w;
+      const py = ay + sy * nr * 0.92 - w;
+      const r = nr;
+      const g = ctx.createRadialGradient(px - r * 0.38, py - r * 0.38, r * 0.05, px, py, r * 1.02);
+      if (isP) { g.addColorStop(0, '#ffffff'); g.addColorStop(0.38, col); g.addColorStop(1, dark); }
+      else { g.addColorStop(0, '#ffffff'); g.addColorStop(0.38, '#9fb0c4'); g.addColorStop(1, '#3f4d60'); }
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+      ballSkin(px, py, r, 0.62);
+      ctx.strokeStyle = 'rgba(4,6,11,.75)'; ctx.lineWidth = Math.max(1, r * 0.10); ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'lighter';
+  };
+
+  // --- molecule : l'atome central de la couleur et tous ses atomes autour ---
+  const drawMolecule = (dt) => {
+    const a = Math.max(0, Math.min(1, (dive - 0.28) / 0.72));
+    if (a <= 0.002) return;
+    atomClock += dt;
+    const t = atomClock;
+    const col = GROUPS[molGroup].c;
+    const base = Math.min(W * 0.36, H * 0.32);
+    const rad = base * (0.30 + 0.70 * a);
+    const ax = cx, ay = cy - Math.min(10, H * 0.01);
+
+    const halo = ctx.createRadialGradient(ax, ay, 0, ax, ay, rad * 2.0);
+    halo.addColorStop(0, col + '22'); halo.addColorStop(0.5, col + '0c'); halo.addColorStop(1, col + '00');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(ax, ay, rad * 2.0, 0, 7); ctx.fill();
+
+    const rx = Math.min(rad * 1.55, W * 0.41), ry = rx * 0.40;
+    ctx.strokeStyle = col + '2e'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(ax, ay, rx, ry, 0, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ax, ay, rx * 0.82, ry * 0.82, 0, 0, 7); ctx.stroke();
+
+    const list = ideas.filter(n => n.g === molGroup);
+    const cnt = Math.max(1, list.length);
+    const balls = list.map((n, i) => {
+      const ph = t * 0.30 + i * Math.PI * 2 / cnt;
+      const z = Math.sin(ph);
+      return { n, px: ax + Math.cos(ph) * rx, py: ay + z * ry, sc: 0.80 + (z + 1) * 0.16, z };
+    }).sort((p, q) => p.z - q.z);
+
+    hits = [];
+    const paintBall = ({n, px, py, sc, z}) => {
+      const r = Math.max(5, rad * 0.052 * sc);
+      const depth = (z + 1) / 2;
+      const vis = (match(n) ? 1 : 0.12) * (0.42 + depth * 0.58);
+      const body = z < 0 ? shade(col, 0.55 + depth * 0.30) : col;
+      ctx.globalAlpha = vis;
+      const hg = ctx.createRadialGradient(px, py, r*0.6, px, py, r*2.6);
+      hg.addColorStop(0, col + '3a'); hg.addColorStop(1, col + '00');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(px, py, r*2.6, 0, 7); ctx.fill();
+      const g = ctx.createRadialGradient(px - r*0.42, py - r*0.46, r*0.04, px, py, r*1.06);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(0.30, body);
+      g.addColorStop(0.78, shade(col, 0.62 + depth * 0.16));
+      g.addColorStop(1, 'rgba(4,6,11,.92)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+      ballSkin(px, py, r, 0.55);
+      ctx.strokeStyle = 'rgba(4,6,11,' + (0.45 + depth*0.25).toFixed(2) + ')';
+      ctx.lineWidth = 1; ctx.stroke();
+      if (z >= 0) { ctx.globalCompositeOperation = 'lighter'; drawGlint(px, py, r*2.2); ctx.globalCompositeOperation = 'lighter'; }
+      ctx.globalAlpha = match(n) ? 1 : 0.28;
+      ctx.font = '10px ui-monospace,Menlo,monospace';
+      ctx.fillStyle = col + 'cc'; ctx.textAlign = 'center';
+      ctx.fillText(n.label.slice(0, 20), px, py + r + 12);
+      ctx.textAlign = 'start';
+      ctx.globalAlpha = 1;
+      hits.push({ n, x: px, y: py + 4, r: Math.max(17, r * 2.4) });
+    };
+    for (const b of balls) if (b.z < 0) paintBall(b);
+    nucleus(ax, ay, Math.max(7, rad * 0.115), col, t);
+    for (const b of balls) if (b.z >= 0) paintBall(b);
+  };
+
+  let running = true, lastT = performance.now();
+  const loop = (now) => {
+    // on replanifie d'abord : une erreur de dessin ne doit jamais figer la page
+    requestAnimationFrame(loop);
+    if (!running) return;
+    now = now || performance.now();
+    const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
+    lastT = now;
+    if (!dragging) {
+      ang += (0.0035 * rate + vel) * (1 + dive * 0.15);
+      vel *= 0.90;
+      if (Math.abs(vel) < 0.0002) vel = 0;
+    }
+    // plongee / sortie de plongee
+    dive += (diveT - dive) * (reduce ? 1 : Math.min(1, dt * 6));
+    if (Math.abs(diveT - dive) < 0.002) dive = diveT;
+    try { draw(dt); } catch (err) { if (!window.__drawErr) { window.__drawErr = String(err && err.message || err); console.error(err); } }
+  };
+  loop();
+  // point d'entree de test (utilise par les captures headless)
+  window.__brain = {
+    get ang() { return ang }, get rate() { return rate }, get tilt() { return tilt },
+    get zoom() { return zoom }, setZoom,
+    get diving() { return dive }, get divingTarget() { return diveT },
+    get selected() { return selNode ? selNode.id : null },
+    get molecule() { return molGroup },
+    get hits() { return hits.map(h => ({ id: h.n.id, x: Math.round(h.x), y: Math.round(h.y) })) },
+    get dragging() { return dragging },
+    get film() { return filmOn }, set film(v) { filmOn = !!v },
+  };
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) loop();
+  });
+
+  // --- fiche ----------------------------------------------------------------
+  const card = document.getElementById('card');
+  const tag = document.getElementById('atomtag');
+  const molName = (k) => GROUPS[k][LANG === 'en' ? 'en' : 'name'];
+  const molCount = (k) => ideas.filter(n => n.g === k).length;
+  const molBanner = (k) => { tag.innerHTML = '<b>' + molName(k) + '</b>' + I18N[LANG].molTag(molCount(k)); };
+  const open = (n) => {
+    selNode = n; diveT = 1;
+    tag.innerHTML = '<b>' + n.label + '</b>' + molName(n.g);
+    document.body.classList.add('atomized');
+    document.getElementById('cg').textContent = GROUPS[n.g].name;
+    document.getElementById('ct').textContent = n.label;
+    document.getElementById('cd').textContent = n.desc || 'fiche à écrire.';
+    document.getElementById('ctg').innerHTML = n.tags.map(t=>`<span>${t}</span>`).join('');
+    card.classList.add('on');
+    history.replaceState(null,'','#'+n.id);
+  };
+  // atome central d'une couleur = la molecule de tous ses atomes
+  const openMol = (k) => {
+    molGroup = k; selNode = null; diveT = 1;
+    card.classList.remove('on');
+    document.body.classList.add('atomized');
+    molBanner(k);
+    history.replaceState(null,'','#mol-' + k);
+  };
+  // retour : atome -> sa molecule, molecule -> cerveau
+  const close = () => {
+    card.classList.remove('on');
+    if (selNode && molGroup) {
+      selNode = null; molBanner(molGroup);
+      history.replaceState(null,'','#mol-' + molGroup);
+      return;
+    }
+    selNode = null; molGroup = null; diveT = 0;
+    document.body.classList.remove('atomized');
+    history.replaceState(null,'',location.pathname);
+  };
+  document.getElementById('close').onclick = () => close();
+  {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith('mol-') && hubFor[h.slice(4)]) openMol(h.slice(4));
+    else { const n0 = nodes.find(n=>n.id===h && !n.hub); if (n0) open(n0); }
+  }
+
+  const pick = (ev) => {
+    const t = ev.touches ? ev.touches[0] : ev;
+    let best = null, bd = 1e9;
+    for (const h of hits) {
+      const d = (h.x-t.clientX)**2 + (h.y-t.clientY)**2;
+      if (d < h.r*h.r && d < bd) { bd = d; best = h; }
+    }
+    if (selNode) { close(); return; }              // dans un atome : retour
+    if (molGroup) {                                 // dans une molecule : atome ou vide
+      if (best) open(best.n); else close();
+      return;
+    }
+    if (best) { if (best.hub) openMol(best.n.g); else open(best.n); } else close();
+  };
+  // --- gestes : glisser = tourner, glisser vertical = incliner ----------------
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { cv.setPointerCapture(e.pointerId) } catch {}
+    if (ptrs.size === 2) { beginPinch(); return; }
+    if (ptrs.size > 2 || pinching) return;
+    dragging = true; moved = 0; vel = 0;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinching) { movePinch(); return; }
+    if (!dragging) {
+      cv.style.cursor = hits.some(h=>(h.x-e.clientX)**2+(h.y-e.clientY)**2 < h.r*h.r) ? 'pointer' : 'grab';
+      return;
+    }
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    ang += dx * 0.006;
+    tilt = Math.max(-0.15, Math.min(0.95, tilt - dy * 0.003));
+    vel = dx * 0.0012;
+    cv.style.cursor = 'grabbing';
+  });
+  const release = (e) => {
+    ptrs.delete(e.pointerId);
+    if (pinching) {
+      if (ptrs.size < 2) {
+        pinching = false; dragging = false; vel = 0;
+        cv.style.cursor = 'grab';
+        setZoom(zoom);
+      }
+      return;
+    }
+    if (!dragging) return;
+    dragging = false;
+    cv.style.cursor = 'grab';
+    if (moved < 8) pick(e);          // un vrai appui ouvre la fiche
+  };
+  cv.addEventListener('pointerup', release);
+  cv.addEventListener('pointercancel', release);
+  cv.addEventListener('pointerleave', (e) => {
+    ptrs.delete(e.pointerId);
+    if (pinching || dragging) { pinching = false; dragging = false; cv.style.cursor = 'grab' }
+  });
+  cv.addEventListener('dblclick', () => { tilt = 0.46; vel = 0; });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && picker.classList.contains('on')) { showPicker(false); return; }
+    if (e.key !== 'Escape' || !diveT) return;
+    close();
+  });
+})();
+</script>
+</body>
+</html>

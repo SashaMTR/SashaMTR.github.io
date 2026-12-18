@@ -32,6 +32,8 @@ a:hover{color:var(--green);text-decoration:underline}
 nav{margin-left:auto;display:flex;gap:20px;font-family:var(--mono);font-size:.86rem}
 nav a{color:var(--muted)} nav a:hover{color:var(--text);text-decoration:none}
 nav a::before{content:"./";color:var(--dim)}
+nav a.login{color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:2px 9px}
+nav a.login::before{content:""}
 @media(max-width:640px){nav a:nth-child(1),nav a:nth-child(3){display:none}}
 /* hero */
 .hero{padding:138px 0 56px}
@@ -115,7 +117,7 @@ footer .g{color:var(--green)}
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="brand"><span class="path">Sasha Marie te Rehorst</span> Portfolio</span>
     <nav aria-label="Navigation principale">
-      <a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a>
+      <a href="#profil">profil</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#labo">labo</a><a href="#contact">contact</a><a class="login" href="/login">login</a>
     </nav>
   </div>
 </header>

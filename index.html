@@ -34,7 +34,7 @@ nav a{color:var(--muted)} nav a:hover{color:var(--text);text-decoration:none}
 nav a::before{content:"./";color:var(--dim)}
 nav a.login{color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:2px 9px}
 nav a.login::before{content:""}
-@media(max-width:640px){nav a:nth-child(1),nav a:nth-child(3){display:none}}
+
 /* hero */
 .hero{padding:138px 0 56px}
 .prompt{font-family:var(--mono);color:var(--green);font-size:.95rem}
@@ -107,6 +107,44 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-family:var(--mo
 footer .g{color:var(--green)}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .reveal.visible{opacity:1;transform:none}
+/* ── adaptation à la taille de l'écran / de la fenêtre ── */
+img,svg,video{max-width:100%;height:auto}
+.wrap{padding:0 clamp(14px,4vw,20px)}
+section[id]{scroll-margin-top:76px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.skills{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card-head>*:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-head .dots,.card-head .badge{flex:0 0 auto}
+.brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){nav{gap:16px;font-size:.82rem}}
+@media(max-width:760px){
+  .topbar .wrap{height:auto;flex-wrap:wrap;gap:6px 10px;padding-top:9px;padding-bottom:9px}
+  .brand{font-size:.88rem}
+  nav{margin-left:auto;width:100%;order:3;overflow-x:auto;gap:16px;font-size:.82rem;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a,nav a.login{white-space:nowrap;flex:0 0 auto}
+  nav a.login{position:sticky;right:0;background:rgba(7,11,16,.96);box-shadow:-12px 0 12px -6px rgba(7,11,16,.96)}
+  section[id]{scroll-margin-top:108px}
+  .hero{padding:112px 0 44px}
+}
+@media(max-width:560px){
+  .btn{flex:1 1 100%;min-width:0;max-width:100%;text-align:center;overflow-wrap:anywhere}
+  .contact .btn{font-size:.84rem}
+  .lead{font-size:1rem}
+  .sec-title{font-size:1.3rem}
+  .chips{font-size:.76rem}
+  .timeline{padding-left:16px;margin-left:4px}
+  .step::before{left:-24px;top:14px;width:10px;height:10px}
+  .contact{padding:18px 16px}
+  footer{padding-bottom:30px}
+}
+@media(max-width:380px){
+  .dots{display:none}
+  .brand{font-size:.82rem}
+  h1{font-size:1.9rem}
+  .hero{padding-top:104px}
+}
+
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>

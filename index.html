@@ -43,6 +43,7 @@ main{flex:1;display:flex;align-items:center;padding:104px 0 56px}
 h1{font-family:var(--mono);font-size:clamp(2.1rem,7vw,3.9rem);line-height:1.1;margin:16px 0 10px;letter-spacing:-.5px}
 h1 .accent{color:var(--green)}
 h1 .w{color:#fff}
+.brand .w,footer .w{color:#fff}
 .role{font-family:var(--mono);color:var(--cyan);font-size:clamp(1rem,2.6vw,1.28rem);margin-bottom:16px}
 .lead{max-width:640px;color:var(--muted);font-size:1.05rem;margin-bottom:26px}
 .lead strong{color:var(--text)}
@@ -78,7 +79,7 @@ footer p{overflow-wrap:anywhere}
 <header class="topbar">
   <div class="wrap">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="brand"><span class="path">Sasha Marie te Rehorst</span></span>
+    <span class="brand"><span class="w">Sasha</span> <span class="path">MARIE te REHORST</span></span>
     <nav aria-label="Navigation principale">
       <a href="/portfolio.html">portfolio</a><!--ADMIN--><a href="CV-Sasha-Marie-te-Rehorst-2027.pdf" download>cv</a><a href="mailto:contact@sasha-marieterehorst.me">contact</a><a href="/en/" hreflang="en">en</a><!--AUTH-->
     </nav>
@@ -98,7 +99,7 @@ footer p{overflow-wrap:anywhere}
 </main>
 <footer>
   <div class="wrap">
-    <p><span class="g">$</span> © <span id="year">2026</span> Sasha Marie te Rehorst</p>
+    <p><span class="g">$</span> © <span id="year">2026</span> <span class="w">Sasha</span> <span class="g">MARIE te REHORST</span></p>
   </div>
 </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
